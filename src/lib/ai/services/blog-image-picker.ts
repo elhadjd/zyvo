@@ -21,6 +21,9 @@ const BLOCKED_URL_PATTERNS = [
   'zyvo-virtual-store-',
   'zyvo-appointment-',
   'zyvo-purchasing-',
+  'zyvo-erp-',
+  'zyvo-marketplace-',
+  'zyvo-commerce-',
 ];
 
 /** Reject product screenshots, logos and internal brand assets */

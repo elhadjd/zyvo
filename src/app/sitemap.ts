@@ -12,6 +12,7 @@ import { getCodeConfig } from '@/data/code-generators/config';
 import { getInvoiceConfig } from '@/data/invoice-generator/config';
 import { getTemplateLibraryConfig } from '@/data/invoice-templates/config';
 import { PARTNERSHIP_PROGRAM_SLUGS } from '@/data/partnerships/programs';
+import type { MarketCode } from '@/lib/markets/types';
 
 const staticPaths = [
   '/',
@@ -26,7 +27,6 @@ const staticPaths = [
   '/solutions',
   '/industries',
   '/blog',
-  '/getting-started',
   '/integrations',
   '/help-center',
   '/privacy-policy',
@@ -49,59 +49,53 @@ const staticPaths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const seenUrls = new Set<string>();
+  const allEntries: MetadataRoute.Sitemap = [];
 
-  const usEntries = staticPaths.map((path) => ({
-    url: `${SITE_URL}${path === '/' ? '' : path}`,
-    lastModified,
-    changeFrequency: path === '/' ? ('weekly' as const) : ('monthly' as const),
-    priority: path === '/' ? 1 : path.startsWith('/solutions') || path.startsWith('/development') ? 0.9 : 0.7,
-  }));
-
-  const gnParams = getMarketStaticParams('gn');
-  const gnMarket = getMarket('gn');
-  const snParams = getMarketStaticParams('sn');
-  const snMarket = getMarket('sn');
-  const ciParams = getMarketStaticParams('ci');
-  const ciMarket = getMarket('ci');
-
-  const marketEntries: MetadataRoute.Sitemap = [];
-
-  for (const { slug } of gnParams) {
-    const path = slug.length > 0 ? `${gnMarket.routePrefix}/${slug.join('/')}` : gnMarket.routePrefix;
-    marketEntries.push({
-      url: `${SITE_URL}${path}`,
+  for (const path of staticPaths) {
+    const url = `${SITE_URL}${path === '/' ? '' : path}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    allEntries.push({
+      url,
       lastModified,
-      changeFrequency: slug.length === 0 ? 'weekly' : 'monthly',
-      priority: slug.length === 0 ? 0.95 : 0.8,
+      changeFrequency: path === '/' || path === '/blog' ? 'weekly' : 'monthly',
+      priority:
+        path === '/'
+          ? 1
+          : path.startsWith('/solutions') || path.startsWith('/development')
+            ? 0.9
+            : path.startsWith('/blog/')
+              ? 0.8
+              : 0.75,
     });
   }
 
-  for (const { slug } of snParams) {
-    const path = slug.length > 0 ? `${snMarket.routePrefix}/${slug.join('/')}` : snMarket.routePrefix;
-    marketEntries.push({
-      url: `${SITE_URL}${path}`,
-      lastModified,
-      changeFrequency: slug.length === 0 ? 'weekly' : 'monthly',
-      priority: slug.length === 0 ? 0.95 : 0.8,
-    });
+  const activeMarkets: MarketCode[] = ['gn', 'sn', 'ci'];
+
+  for (const code of activeMarkets) {
+    const market = getMarket(code);
+    const params = getMarketStaticParams(code);
+
+    for (const { slug } of params) {
+      if (slug.length === 1 && slug[0] === 'getting-started') continue;
+      const path = slug.length > 0 ? `${market.routePrefix}/${slug.join('/')}` : market.routePrefix;
+      const url = `${SITE_URL}${path}`;
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+
+      const isHome = slug.length === 0;
+      const isSolution = slug[0] === 'solutions';
+      const isErp = slug[0] === 'erp';
+
+      allEntries.push({
+        url,
+        lastModified,
+        changeFrequency: isHome || slug[0] === 'blog' ? 'weekly' : 'monthly',
+        priority: isHome ? 0.95 : isSolution ? 0.9 : isErp ? 0.85 : 0.8,
+      });
+    }
   }
 
-  for (const { slug } of ciParams) {
-    const path = slug.length > 0 ? `${ciMarket.routePrefix}/${slug.join('/')}` : ciMarket.routePrefix;
-    marketEntries.push({
-      url: `${SITE_URL}${path}`,
-      lastModified,
-      changeFrequency: slug.length === 0 ? 'weekly' : 'monthly',
-      priority: slug.length === 0 ? 0.95 : 0.8,
-    });
-  }
-
-  const subSitemaps: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/sitemap-articles.xml`, lastModified, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/sitemap-countries.xml`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE_URL}/sitemap-categories.xml`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/sitemap-programmatic.xml`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
-  ];
-
-  return [...usEntries, ...marketEntries, ...subSitemaps];
+  return allEntries;
 }

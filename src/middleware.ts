@@ -11,23 +11,30 @@ export function middleware(request: NextRequest) {
     pathname === '/getting-started' ||
     /^\/(gn|sn|ci|ao)\/getting-started\/?$/.test(pathname);
 
-  if (!isGettingStarted) {
-    return NextResponse.next();
-  }
-
   const marketCode = parseMarketFromPathname(pathname);
   const market = getMarket(marketCode);
-  const destination = buildExternalSignupUrl(market.countryName);
 
-  return NextResponse.redirect(destination);
+  if (isGettingStarted) {
+    const destination = buildExternalSignupUrl(market.countryName);
+    return NextResponse.redirect(destination);
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  const activeMarket = market.active && !market.comingSoon ? market.code : 'us';
+  const activeLang = activeMarket === 'us' ? 'en' : market.language;
+
+  requestHeaders.set('x-zyvo-market', activeMarket);
+  requestHeaders.set('x-zyvo-lang', activeLang);
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 export const config = {
   matcher: [
-    '/getting-started',
-    '/gn/getting-started',
-    '/sn/getting-started',
-    '/ci/getting-started',
-    '/ao/getting-started',
+    '/((?!api|_next/static|_next/image|images|favicon|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|txt|json|xml|webmanifest)$).*)',
   ],
 };

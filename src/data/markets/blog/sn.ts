@@ -176,7 +176,110 @@ export const snBlogPosts: MarketBlogPost[] = [
       'La digitalisation n\'est pas réservée aux grandes entreprises. Une boutique de quartier à Dakar peut être opérationnelle sur ZYVO en moins d\'une journée, avec un essai gratuit de 7 jours.',
     ],
     internalLinks: [
-      { title: 'Essai gratuit ZYVO', url: '/getting-started', anchorText: 'Démarrer l\'essai gratuit' },
+      { title: 'Demander une démo ZYVO Sénégal', url: '/demo', anchorText: 'Réserver une démonstration gratuite' },
+      { title: 'Tarifs ZYVO Sénégal', url: '/pricing', anchorText: 'Voir les plans en FCFA' },
+    ],
+  },
+  {
+    slug: 'whatsapp-business-crm-ventes-pme-senegal',
+    title: 'WhatsApp Business CRM au Sénégal : convertir vos clients à Dakar avec une équipe multi-agents',
+    excerpt:
+      'Centralisez votre numéro WhatsApp professionnel, diffusez vos campagnes promotionnelles et automatisez les réponses IA 24h/24.',
+    metaTitle:
+      'WhatsApp Business CRM Sénégal — Vendre plus à Dakar | Blog ZYVO',
+    metaDescription:
+      'Guide WhatsApp Business CRM pour PME sénégalaises : boîte partagée multi-agents, campagnes groupes, agent IA DeepSeek et suivi client en FCFA.',
+    keywords:
+      'WhatsApp Business Sénégal, CRM WhatsApp Dakar, boîte partagée WhatsApp PME Sénégal, marketing WhatsApp Dakar',
+    author: 'Équipe ZYVO Sénégal',
+    date: '2026-11-14',
+    readTime: '7 min',
+    category: 'Marketing',
+    content: [
+      'À Dakar — du Plateau aux Almadies, en passant par Mermoz, Pikine et Sandaga — comme à Thiès ou Saint-Louis, WhatsApp est le canal numéro un pour conclure une vente, envoyer un devis ou confirmer une livraison.',
+      'Lorsque toutes les demandes arrivent sur le smartphone d\'un seul vendeur, les temps de réponse s\'allongent et la direction perd toute visibilité sur le portefeuille clients.',
+      'Le Hub WhatsApp Business de ZYVO ERP connecte votre numéro officiel à une boîte de réception partagée : plusieurs conseillers répondent en parallèle depuis leur ordinateur ou mobile, avec accès immédiat à l\'historique de facturation en FCFA et au statut des commandes.',
+      'Le module inclut la gestion des campagnes vers vos listes segmentées et vos groupes WhatsApp, ainsi que des rapports précis sur le volume de conversations et la performance de chaque agent.',
+      'Grâce au Studio Marketing IA (DeepSeek), vous activez en complément un assistant automatique capable de renseigner vos clients 24h/24 sur vos prix, horaires et disponibilités.',
+    ],
+    faq: [
+      {
+        question: 'Peut-on connecter plusieurs commerciaux à Dakar sur un seul numéro WhatsApp ?',
+        answer:
+          'Oui. Le Hub WhatsApp ZYVO permet à toute votre équipe de gérer les conversations entrantes et sortantes sur un numéro unique avec suivi par agent.',
+      },
+    ],
+    internalLinks: [
+      { title: 'Hub WhatsApp Business Sénégal', url: '/solutions/whatsapp-business-hub', anchorText: 'Découvrir le Hub WhatsApp ZYVO' },
+      { title: 'Studio Marketing IA', url: '/solutions/ai-marketing-studio', anchorText: 'Découvrir le Marketing IA' },
+    ],
+  },
+  {
+    slug: 'marketing-ia-facebook-shopping-marketplace-dakar',
+    title: 'E-Commerce au Sénégal : synchroniser Caisse POS, Facebook Shopping et Marketplace',
+    excerpt:
+      'Vendez en magasin à Dakar et en ligne dans tout le Sénégal avec un stock unique, Wave/Orange Money et le dropshipping automatisé.',
+    metaTitle:
+      'Boutique E-Commerce, Facebook Shopping & Marketplace Sénégal | Blog ZYVO',
+    metaDescription:
+      'Lancez votre boutique en ligne au Sénégal synchronisée avec votre caisse POS, Facebook/Instagram Shopping, ZYVO Marketplace et le dropshipping CJ/AliExpress.',
+    keywords:
+      'créer boutique en ligne Sénégal, e-commerce Dakar POS, Facebook Shopping Sénégal, marketplace Dakar, dropshipping Sénégal FCFA',
+    author: 'Équipe ZYVO Sénégal',
+    date: '2026-10-21',
+    readTime: '8 min',
+    category: 'Ventes',
+    content: [
+      'Le commerce omnicanal explose à Dakar et dans la diaspora sénégalaise : un client découvre un produit sur Instagram ou Facebook, pose une question sur WhatsApp, puis paie par Wave ou retire son achat en boutique.',
+      'Gérer séparément un site e-commerce et un logiciel de caisse oblige à ressaisir les articles et provoque des ruptures de stock frustrantes. ZYVO réunit votre caisse POS, votre Boutique en Ligne, votre catalogue Meta (Facebook & Instagram Shopping) et ZYVO Marketplace sur une seule base de données.',
+      'Dès qu\'un produit est encaissé en boutique ou commandé sur le web, les quantités disponibles s\'ajustent partout instantanément et la commande apparaît dans le tableau Kanban de livraison.',
+      'Vous souhaitez tester de nouvelles gammes sans stocker d\'avance ? Importez directement des produits CJdropshipping et AliExpress dans ZYVO avec calcul automatique de vos prix de vente en FCFA.',
+    ],
+    faq: [
+      {
+        question: 'Comment publier mes produits sur ZYVO Marketplace au Sénégal ?',
+        answer:
+          'Depuis votre tableau de bord ZYVO ERP, sélectionnez vos articles en stock et activez leur publication en un clic vers marketplace.zyvoerp.com.',
+      },
+    ],
+    internalLinks: [
+      { title: 'ZYVO Marketplace Sénégal', url: '/solutions/marketplace', anchorText: 'Publier sur ZYVO Marketplace' },
+      { title: 'Boutique en ligne', url: '/solutions/online-store', anchorText: 'Créer sa boutique e-commerce' },
+      { title: 'Dropshipping CJ & AliExpress', url: '/solutions/dropshipping', anchorText: 'Automatiser le dropshipping' },
+    ],
+  },
+  {
+    slug: 'caisse-pos-restaurant-ecran-cuisine-kds-dakar',
+    title: 'POS Restaurant et Écran Cuisine (KDS) à Dakar : fluidifier la salle, l\'emporter et Wave',
+    excerpt:
+      'Comment les restaurants, fast-foods et pâtisseries de Dakar réduisent le temps d\'attente grâce au plan de salle tactile et au KDS.',
+    metaTitle:
+      'Logiciel Caisse POS Restaurant & KDS Dakar | Blog ZYVO',
+    metaDescription:
+      'Modernisez votre restaurant ou café à Dakar : plan de tables, commandes à emporter, écran cuisine KDS, encaissement Wave/Orange Money et suivi stock.',
+    keywords:
+      'logiciel caisse restaurant Dakar, POS restaurant Sénégal, écran cuisine KDS Dakar, logiciel fast-food pâtisserie Sénégal',
+    author: 'Équipe ZYVO Sénégal',
+    date: '2026-09-26',
+    readTime: '6 min',
+    category: 'Opérations',
+    content: [
+      'Dans les restaurants des Almadies, du Plateau, de Ngor, de Saly ou de Mbour, la rapidité entre la prise de commande et l\'envoi en cuisine détermine directement la rotation des tables et la satisfaction client.',
+      'Le module POS Restaurant de ZYVO affiche votre plan de salle en temps réel : tables libres, occupées ou en attente d\'addition. Les serveurs saisissent les plats et suppléments sur tablette, et le ticket s\'affiche instantanément sur l\'écran cuisine KDS sans déplacement inutile.',
+      'Les commandes au comptoir à emporter et les livraisons s\'intègrent dans le même flux avec un marquage clair, évitant les oublis pendant le coup de feu du déjeuner ou du soir.',
+      'En fin de service, vous réconciliez sans erreur vos encaissements Wave, Orange Money, cartes bancaires et espèces en FCFA tout en suivant vos coûts matières et la TVA à 18 %.',
+    ],
+    faq: [
+      {
+        question: 'L\'écran cuisine KDS fonctionne-t-il sur une tablette standard ?',
+        answer:
+          'Oui. Le KDS ZYVO fonctionne dans le navigateur de n\'importe quelle tablette Android, iPad ou écran tactile connecté en Wi-Fi.',
+      },
+    ],
+    internalLinks: [
+      { title: 'POS Restaurant & KDS Sénégal', url: '/solutions/restaurant-pos', anchorText: 'Découvrir le POS Restaurant ZYVO' },
+      { title: 'ERP Restaurants Dakar', url: '/erp/restaurants/dakar', anchorText: 'Voir l\'offre Restaurants à Dakar' },
     ],
   },
 ];
+

@@ -1,0 +1,51 @@
+# ZYVO ERP (www.zyvoerp.com)
+
+> ZYVO is an all-in-one Cloud ERP, Point of Sale (POS), WhatsApp Business CRM, AI Marketing, Multi-Store Inventory, Invoicing, Payroll, E-Commerce, and B2B/B2C Marketplace platform built by ZYVO Technologies, Inc. for growing businesses in the United States, Guinea, Senegal, and Côte d'Ivoire.
+
+## Official Platforms
+- Marketing & Country Hubs: https://www.zyvoerp.com
+- Cloud ERP Web Application: https://app.zyvoerp.com
+- Multi-Vendor Marketplace: https://marketplace.zyvoerp.com
+- User Documentation: https://app.zyvoerp.com/documentation
+- Developer & REST API Hub (18 Guides): https://app.zyvoerp.com/documentation/developers
+- Full LLM Reference: https://www.zyvoerp.com/llms-full.txt
+
+## Supported Countries, Currencies & Tax Compliance
+- **United States (`en-US`)**: https://www.zyvoerp.com — USD (`$`), US State Sales Tax, Federal Income Tax & FICA payroll estimators, ACH & Card billing. Plans from $20/mo (annual) or $25/mo (monthly).
+- **Guinée (`fr-GN`)**: https://www.zyvoerp.com/gn — Franc Guinéen (`GNF` / `FG`), DGI Guinée TVA 18%, NIF / RCCM, SYSCOHADA accounting, RTS & CNSS payroll, Orange Money & MTN Mobile Money (MoMo). Plans from 180,000 FG/mois.
+- **Sénégal (`fr-SN`)**: https://www.zyvoerp.com/sn — Franc CFA (`XOF` / `FCFA`), DGID Sénégal TVA 18%, NINEA / RCCM, SYSCOHADA accounting, IRPP / TRIMF & IPRES payroll, Wave, Orange Money & Free Money. Plans from 11,950 FCFA/mois.
+- **Côte d'Ivoire (`fr-CI`)**: https://www.zyvoerp.com/ci — Franc CFA (`XOF` / `FCFA`), DGI Côte d'Ivoire TVA 18%, NCC / RCCM, SYSCOHADA accounting, ITS & CNPS payroll, Orange Money, MTN MoMo, Wave & Moov Money. Plans from 11,950 FCFA/mois.
+
+## All 22 Integrated ERP Modules
+1. [Point of Sale (POS)](https://www.zyvoerp.com/solutions/point-of-sale): Barcode checkout, split payments, offline mode, thermal receipts, shift cash counts.
+2. [Restaurant POS & KDS](https://www.zyvoerp.com/solutions/restaurant-pos): Table floor plan, takeaway orders, Kitchen Display System (KDS), menu modifiers.
+3. [WhatsApp Business Hub](https://www.zyvoerp.com/solutions/whatsapp-business-hub): Shared multi-agent inbox, WhatsApp group & broadcast campaigns, conversion analytics.
+4. [AI Marketing Studio](https://www.zyvoerp.com/solutions/ai-marketing-studio): DeepSeek WhatsApp AI agents, ZYVO AI voice/chat assistant, Google Business Profile, Email & Two-Way SMS.
+5. [Meta & Facebook Shopping](https://www.zyvoerp.com/solutions/meta-facebook-shopping): Facebook Pages publishing, Instagram & Meta Shopping product catalog sync.
+6. [CRM & Sales Pipeline](https://www.zyvoerp.com/solutions/crm-sales-pipeline): Unified customer profiles, VIP segmentation, retention & revenue analytics.
+7. [Cloud Telephony & Video](https://www.zyvoerp.com/solutions/cloud-telephony-video): Browser VoIP call center, call logs, internal extensions, team video conferencing.
+8. [Inventory & Multi-Store Stock](https://www.zyvoerp.com/solutions/inventory-management): Multi-warehouse stock, inter-branch transfers, variants, barcode labels, low-stock alerts.
+9. [Invoicing & Billing](https://www.zyvoerp.com/solutions/invoicing): Quotes/proformas, tax-compliant invoices, credit notes, installment payment plans.
+10. [Recurring Subscriptions](https://www.zyvoerp.com/solutions/recurring-billing-subscriptions): Automated monthly/annual billing cycles, membership renewals, MRR tracking.
+11. [Contracts & Agreements](https://www.zyvoerp.com/solutions/contracts-agreements): Client service contracts, SLA milestones, renewal reminders, linked invoices.
+12. [Financial Management](https://www.zyvoerp.com/solutions/financial-management): Bank & Mobile Money treasury accounts, expense ledger, cash flow & P&L dashboards.
+13. [Purchasing & Suppliers](https://www.zyvoerp.com/solutions/purchasing): Supplier directory, purchase orders, goods receipt notes, landed cost updates.
+14. [Dropshipping Automation](https://www.zyvoerp.com/solutions/dropshipping): Direct CJdropshipping & AliExpress catalog import, margin rules, supplier fulfillment.
+15. [Online Store Builder](https://www.zyvoerp.com/solutions/online-store): Branded e-commerce storefront synced in real time with ERP inventory & orders.
+16. [ZYVO Marketplace](https://www.zyvoerp.com/solutions/marketplace): One-click product publishing to marketplace.zyvoerp.com for B2C/B2B buyer discovery.
+17. [Employee & Payroll](https://www.zyvoerp.com/solutions/employee-management): Staff records, attendance & leave tracking, commissions, automated local payroll.
+18. [Appointment Scheduling](https://www.zyvoerp.com/solutions/scheduling): Online booking calendar, staff availability, automated SMS/WhatsApp reminders.
+19. [Customer Queue Management](https://www.zyvoerp.com/solutions/customer-queue-management): Walk-in digital ticketing, TV waiting-room display, service desk calling & SMS alerts.
+20. [Logistics & Delivery](https://www.zyvoerp.com/solutions/logistics): Kanban fulfillment board, driver assignment, proof of delivery, route status updates.
+21. [Marketing & Campaign Analytics](https://www.zyvoerp.com/solutions/marketing-analytics): Multichannel Email, SMS, WhatsApp & revenue attribution KPIs.
+22. [Multi-Company & REST API](https://www.zyvoerp.com/solutions/api-developer-platform): Multi-subsidiary group consolidation (`mca_` keys), Site API, Accounting API & signed HMAC webhooks.
+
+## Free Public Business & Tax Tools
+- United States: https://www.zyvoerp.com/tools
+- Guinée (TVA, RTS, CNSS, Facture PDF, Codes-barres): https://www.zyvoerp.com/gn/outils
+- Sénégal (TVA, IRPP, IPRES, Facture PDF, Codes-barres): https://www.zyvoerp.com/sn/outils
+- Côte d'Ivoire (TVA, ITS, CNPS, Facture PDF, Codes-barres): https://www.zyvoerp.com/ci/outils
+
+## Contact
+- Headquarters: ZYVO Technologies, Inc., 358 Hutchinson Ave, Columbus, OH 43235, USA
+- Commercial: commercial@zyvoerp.com | Support: support@zyvoerp.com | Phone: +1 (973) 524-9725

@@ -6,6 +6,9 @@ import type { GnSeoPageMeta } from '@/data/markets/gn-seo';
 import { GN_HOME_SEO_CONTENT } from '@/data/markets/gn-seo';
 import { SN_HOME_SEO_CONTENT } from '@/data/markets/sn-seo';
 import { CI_HOME_SEO_CONTENT } from '@/data/markets/ci-seo';
+import { getMarketSolutionPageSeo } from '@/data/markets/solution-content';
+import { PROGRAMMATIC_INDUSTRIES } from '@/lib/ai/seo-engine/types';
+import { getMarket } from '@/lib/markets/registry';
 import { getLocalErpPageSeo, isLocalErpSlug } from '@/lib/markets/local-erp-seo';
 import { getPartnershipPageSeo, isPartnershipSlug } from '@/lib/partnerships/seo';
 import { getDevelopmentServicesPageSeo, isDevelopmentServicesSlug } from '@/lib/development-services/seo';
@@ -15,6 +18,15 @@ import { getInvoiceToolsSeo } from '@/lib/markets/invoice-tools-seo';
 import { getTemplateLibrarySeo } from '@/lib/markets/invoice-template-seo';
 
 export type MarketSeoPageMeta = GnSeoPageMeta;
+
+const PROGRAMMATIC_NAMES_FR: Record<string, string> = {
+  restaurants: 'Restaurants & Maquis',
+  pharmacies: 'Pharmacies & Officines',
+  'retail-stores': 'Boutiques & Commerces',
+  salons: 'Salons de Coiffure & Beauté',
+  clinics: 'Cliniques & Cabinets Médicaux',
+  supermarkets: 'Supermarchés & Superettes',
+};
 
 export function getMarketPageSeo(marketCode: MarketCode, slug: string[]): MarketSeoPageMeta | null {
   if (isPartnershipSlug(slug)) {
@@ -26,6 +38,26 @@ export function getMarketPageSeo(marketCode: MarketCode, slug: string[]): Market
   if (isLocalErpSlug(slug)) {
     const localSeo = getLocalErpPageSeo(marketCode, slug[1], slug[2]);
     if (localSeo) return localSeo;
+  }
+  if (slug[0] === 'erp' && slug.length === 2) {
+    const prog = PROGRAMMATIC_INDUSTRIES.find((p) => p.slug === slug[1]);
+    if (prog && (marketCode === 'gn' || marketCode === 'sn' || marketCode === 'ci')) {
+      const market = getMarket(marketCode);
+      const label = PROGRAMMATIC_NAMES_FR[prog.slug] ?? prog.slug;
+      return {
+        title: `Logiciel ERP ${label} ${market.countryNameLocal} — Caisse POS, Stock & WhatsApp | ZYVO`,
+        description: `Solution ERP cloud pour ${label.toLowerCase()} en ${market.countryNameLocal} : caisse POS hors-ligne, stock temps réel, Mobile Money, facturation TVA 18 % et WhatsApp Business en ${market.currencySymbol}.`,
+        keywords: `logiciel ${label.toLowerCase()} ${market.countryNameLocal}, ERP ${prog.slug} ${market.contact.address.city}, caisse POS ${market.countryNameLocal}`,
+        path: `/${marketCode}/erp/${prog.slug}`,
+        h1: `Logiciel de gestion ERP pour ${label.toLowerCase()} — ${market.countryNameLocal}`,
+        breadcrumb: label,
+        schemaType: 'service',
+      };
+    }
+  }
+  if (slug[0] === 'solutions' && slug.length === 2) {
+    const solSeo = getMarketSolutionPageSeo(marketCode, slug[1]);
+    if (solSeo) return solSeo;
   }
   if (isTaxToolsSlug(slug)) {
     const templateSeo = getTemplateLibrarySeo(marketCode, slug);
@@ -84,14 +116,29 @@ export function getMarketInternalLinkGroups(marketCode: MarketCode) {
 
   return [
     {
-      title: 'Modules ERP',
+      title: 'Modules ERP & POS',
       paths: [
         'solutions/point-of-sale',
+        'solutions/restaurant-pos',
         'solutions/inventory-management',
         'solutions/invoicing',
+        'solutions/financial-management',
         'solutions/employee-management',
+        'solutions/recurring-billing-subscriptions',
         'solutions/logistics',
-        'solutions/online-store',
+      ],
+    },
+    {
+      title: 'WhatsApp, IA & Croissance',
+      paths: [
+        'solutions/whatsapp-business-hub',
+        'solutions/ai-marketing-studio',
+        'solutions/meta-facebook-shopping',
+        'solutions/crm-sales-pipeline',
+        'solutions/marketplace',
+        'solutions/dropshipping',
+        'solutions/cloud-telephony-video',
+        'solutions/api-developer-platform',
       ],
     },
     {
@@ -101,33 +148,16 @@ export function getMarketInternalLinkGroups(marketCode: MarketCode) {
         'industries/restaurants',
         'industries/salons',
         'industries/pharmacies',
+        'industries/logistics',
+        'industries/services',
       ],
     },
     {
-      title: 'Blog & ressources',
+      title: 'Blog & guides PME',
       paths: ['blog', `blog/${slugs.guide}`, `blog/${slugs.payment}`, `blog/${slugs.accounting}`],
     },
     {
-      title: 'Partenariats',
-      paths: [
-        'partnerships',
-        'partnerships/reseller',
-        'partnerships/referral',
-        'partnerships/implementation',
-        'partnerships/affiliate',
-      ],
-    },
-    {
-      title: 'Services développement',
-      paths: [
-        'services',
-        'services/custom-website-development',
-        'services/custom-software-development',
-        'services/website-maintenance-services',
-      ],
-    },
-    {
-      title: marketCode === 'us' ? 'Free Tools' : 'Outils gratuits',
+      title: marketCode === 'us' ? 'Free Tools' : 'Outils fiscaux & gratuits',
       paths: [
         'outils',
         'outils/generateur-qr-code',
@@ -142,7 +172,7 @@ export function getMarketInternalLinkGroups(marketCode: MarketCode) {
     },
     {
       title: 'Découvrir ZYVO',
-      paths: ['features', 'pricing', 'faq', 'demo', 'contact', 'partnerships'],
+      paths: ['solutions', 'features', 'pricing', 'faq', 'demo', 'contact', 'partnerships'],
     },
   ] as const;
 }

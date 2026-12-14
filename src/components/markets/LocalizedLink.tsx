@@ -8,7 +8,14 @@ type LocalizedLinkProps = Omit<ComponentProps<typeof Link>, 'href'> & {
   href: string;
 };
 
-export default function LocalizedLink({ href, ...props }: LocalizedLinkProps) {
+export default function LocalizedLink({ href, prefetch, ...props }: LocalizedLinkProps) {
   const { localizedHref } = useMarket();
-  return <Link href={localizedHref(href)} {...props} />;
+  const isExternalRedirectRoute = href === '/getting-started' || href.startsWith('/getting-started?');
+  return (
+    <Link
+      href={localizedHref(href)}
+      prefetch={isExternalRedirectRoute ? false : prefetch}
+      {...props}
+    />
+  );
 }

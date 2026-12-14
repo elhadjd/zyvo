@@ -1,5 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { SITE_URL } from '@/data/site';
+import { blogPosts as usBlogPosts } from '@/data/blog';
 import { getDb } from '../db';
 import {
   contentArticles,
@@ -8,10 +9,14 @@ import {
 } from '../db/schema';
 import type { SupportedCountry } from '../types';
 import { getMarketBlogPosts } from '@/data/markets/blog';
+import { MARKET_SOLUTION_SLUGS } from '@/data/markets/market-modules';
 import type { MarketCode } from '@/lib/markets/types';
 import { getAllPublishedDbSlugs } from '../blog-repository';
 import { getAllLocalErpParams } from '@/data/markets/local-erp-pages';
-import type { SitemapType } from './types';
+import { PROGRAMMATIC_INDUSTRIES, type SitemapType } from './types';
+
+export const ACTIVE_SITEMAP_COUNTRIES: SupportedCountry[] = ['gn', 'sn', 'ci'];
+const INACTIVE_COUNTRIES = ['ao', 'mz'];
 
 function now(): string {
   return new Date().toISOString();
@@ -24,6 +29,21 @@ export interface SitemapUrl {
   priority: number;
 }
 
+function isCleanActiveSitemapUrl(url: string): boolean {
+  if (url.includes('/getting-started')) return false;
+  if (url.includes('/ao/') || url.endsWith('/ao')) return false;
+  if (url.includes('/mz/') || url.endsWith('/mz')) return false;
+  if (url.includes('?')) return false;
+  return true;
+}
+
+function purgeInactiveSitemapEntries(): void {
+  const db = getDb();
+  db.delete(seoSitemapEntries)
+    .where(inArray(seoSitemapEntries.country, INACTIVE_COUNTRIES))
+    .run();
+}
+
 function upsertSitemapEntry(
   url: string,
   type: SitemapType,
@@ -31,6 +51,7 @@ function upsertSitemapEntry(
   priority: number,
   changeFreq: string
 ): void {
+  if (!isCleanActiveSitemapUrl(url)) return;
   const db = getDb();
   const timestamp = now();
   const existing = db.select().from(seoSitemapEntries).where(eq(seoSitemapEntries.url, url)).get();
@@ -55,7 +76,18 @@ function upsertSitemapEntry(
   }
 }
 
+export function syncUsArticleSitemap(): number {
+  let count = 0;
+  for (const post of usBlogPosts) {
+    const url = `${SITE_URL}/blog/${post.slug}`;
+    upsertSitemapEntry(url, 'articles', 'us', 0.85, 'weekly');
+    count++;
+  }
+  return count;
+}
+
 export function syncArticleSitemap(countryCode: SupportedCountry): number {
+  if (!ACTIVE_SITEMAP_COUNTRIES.includes(countryCode)) return 0;
   const db = getDb();
   const articles = db
     .select()
@@ -86,6 +118,7 @@ export function syncArticleSitemap(countryCode: SupportedCountry): number {
 }
 
 export function syncProgrammaticSitemap(countryCode: SupportedCountry): number {
+  if (!ACTIVE_SITEMAP_COUNTRIES.includes(countryCode)) return 0;
   const db = getDb();
   const pages = db
     .select()
@@ -94,35 +127,63 @@ export function syncProgrammaticSitemap(countryCode: SupportedCountry): number {
     .all()
     .filter((p) => p.status === 'published');
 
+  const seenIndustryUrls = new Set<string>();
+  let count = 0;
+
   for (const page of pages) {
     const url = `${SITE_URL}/${countryCode}/erp/${page.slug}`;
+    seenIndustryUrls.add(url);
     upsertSitemapEntry(url, 'programmatic', countryCode, 0.85, 'monthly');
+    count++;
   }
 
-  return pages.length;
+  for (const ind of PROGRAMMATIC_INDUSTRIES) {
+    const url = `${SITE_URL}/${countryCode}/erp/${ind.slug}`;
+    if (!seenIndustryUrls.has(url)) {
+      upsertSitemapEntry(url, 'programmatic', countryCode, 0.85, 'monthly');
+      count++;
+    }
+  }
+
+  return count;
 }
 
 export function syncLocalErpSitemap(countryCode: SupportedCountry): number {
-  if (!['gn', 'sn', 'ci'].includes(countryCode)) return 0;
+  if (!ACTIVE_SITEMAP_COUNTRIES.includes(countryCode)) return 0;
 
   const params = getAllLocalErpParams(countryCode as MarketCode);
   for (const { industry, city } of params) {
     const url = `${SITE_URL}/${countryCode}/erp/${industry}/${city}`;
-    upsertSitemapEntry(url, 'local_erp', countryCode, 0.82, 'monthly');
+    upsertSitemapEntry(url, 'local_erp', countryCode, 0.85, 'monthly');
   }
 
   return params.length;
 }
 
 export function syncCountrySitemap(): number {
-  const countries: SupportedCountry[] = ['gn', 'sn', 'ci', 'ao', 'mz'];
-  const paths = ['', '/blog', '/pricing', '/features', '/contact', '/faq'];
+  const paths = [
+    '',
+    '/solutions',
+    '/industries',
+    '/features',
+    '/pricing',
+    '/blog',
+    '/outils',
+    '/partnerships',
+    '/services',
+    '/demo',
+    '/contact',
+    '/faq',
+    '/about',
+    ...MARKET_SOLUTION_SLUGS.map((slug) => `/solutions/${slug}`),
+  ];
 
   let count = 0;
-  for (const country of countries) {
+  for (const country of ACTIVE_SITEMAP_COUNTRIES) {
     for (const path of paths) {
       const url = `${SITE_URL}/${country}${path}`;
-      upsertSitemapEntry(url, 'countries', country, path === '' ? 0.95 : 0.8, 'weekly');
+      const priority = path === '' ? 0.95 : path.startsWith('/solutions/') ? 0.9 : 0.82;
+      upsertSitemapEntry(url, 'countries', country, priority, 'weekly');
       count++;
     }
   }
@@ -135,12 +196,13 @@ export function syncAllSitemaps(): {
   localErp: number;
   countries: number;
 } {
-  const countries: SupportedCountry[] = ['gn', 'sn', 'ci', 'ao', 'mz'];
-  let articles = 0;
+  purgeInactiveSitemapEntries();
+
+  let articles = syncUsArticleSitemap();
   let programmatic = 0;
   let localErp = 0;
 
-  for (const country of countries) {
+  for (const country of ACTIVE_SITEMAP_COUNTRIES) {
     articles += syncArticleSitemap(country);
     programmatic += syncProgrammaticSitemap(country);
     localErp += syncLocalErpSitemap(country);
@@ -156,16 +218,26 @@ export function getSitemapEntries(type?: SitemapType): SitemapUrl[] {
     ? db.select().from(seoSitemapEntries).where(eq(seoSitemapEntries.type, type)).all()
     : db.select().from(seoSitemapEntries).all();
 
-  return entries.map((e) => ({
-    url: e.url,
-    lastmod: e.lastmod,
-    changefreq: e.changeFreq,
-    priority: e.priority,
-  }));
+  return entries
+    .filter((e) => isCleanActiveSitemapUrl(e.url))
+    .map((e) => ({
+      url: e.url,
+      lastmod: e.lastmod,
+      changefreq: e.changeFreq,
+      priority: e.priority,
+    }));
 }
 
 export function buildSitemapXml(urls: SitemapUrl[]): string {
-  const items = urls
+  const deduped: SitemapUrl[] = [];
+  const seen = new Set<string>();
+  for (const u of urls) {
+    if (!isCleanActiveSitemapUrl(u.url) || seen.has(u.url)) continue;
+    seen.add(u.url);
+    deduped.push(u);
+  }
+
+  const items = deduped
     .map(
       (u) => `  <url>
     <loc>${u.url}</loc>
@@ -199,6 +271,7 @@ ${items}
 }
 
 export function getPublishedArticleUrls(countryCode: SupportedCountry): string[] {
+  if (!ACTIVE_SITEMAP_COUNTRIES.includes(countryCode)) return [];
   const dbSlugs = getAllPublishedDbSlugs(countryCode);
   const staticPosts = getMarketBlogPosts(countryCode as MarketCode);
   const seen = new Set(dbSlugs);
@@ -218,6 +291,15 @@ export function buildFallbackArticleSitemapEntries(): SitemapUrl[] {
   const countries: MarketCode[] = ['gn', 'sn', 'ci'];
   const timestamp = now();
   const entries: SitemapUrl[] = [];
+
+  for (const post of usBlogPosts) {
+    entries.push({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastmod: post.date || timestamp,
+      changefreq: 'weekly',
+      priority: 0.85,
+    });
+  }
 
   for (const country of countries) {
     const dbSlugs = getAllPublishedDbSlugs(country);
@@ -243,6 +325,65 @@ export function buildFallbackArticleSitemapEntries(): SitemapUrl[] {
         lastmod: post.date,
         changefreq: 'weekly',
         priority: 0.8,
+      });
+    }
+  }
+
+  return entries;
+}
+
+export function buildFallbackCountrySitemapEntries(): SitemapUrl[] {
+  const timestamp = now();
+  const paths = [
+    '',
+    '/solutions',
+    '/industries',
+    '/features',
+    '/pricing',
+    '/blog',
+    '/outils',
+    '/partnerships',
+    '/services',
+    '/demo',
+    '/contact',
+    '/faq',
+    '/about',
+    ...MARKET_SOLUTION_SLUGS.map((slug) => `/solutions/${slug}`),
+  ];
+
+  const entries: SitemapUrl[] = [];
+  for (const country of ACTIVE_SITEMAP_COUNTRIES) {
+    for (const path of paths) {
+      entries.push({
+        url: `${SITE_URL}/${country}${path}`,
+        lastmod: timestamp,
+        changefreq: 'weekly',
+        priority: path === '' ? 0.95 : path.startsWith('/solutions/') ? 0.9 : 0.82,
+      });
+    }
+  }
+  return entries;
+}
+
+export function buildFallbackProgrammaticSitemapEntries(): SitemapUrl[] {
+  const timestamp = now();
+  const entries: SitemapUrl[] = [];
+
+  for (const country of ['gn', 'sn', 'ci'] as MarketCode[]) {
+    for (const ind of PROGRAMMATIC_INDUSTRIES) {
+      entries.push({
+        url: `${SITE_URL}/${country}/erp/${ind.slug}`,
+        lastmod: timestamp,
+        changefreq: 'monthly',
+        priority: 0.85,
+      });
+    }
+    for (const { industry, city } of getAllLocalErpParams(country)) {
+      entries.push({
+        url: `${SITE_URL}/${country}/erp/${industry}/${city}`,
+        lastmod: timestamp,
+        changefreq: 'monthly',
+        priority: 0.85,
       });
     }
   }

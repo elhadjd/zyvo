@@ -179,6 +179,7 @@ const PricingSection = () => {
                                 ) : (
                                     <Link
                                         href="/getting-started"
+                                        prefetch={false}
                                         className={`block w-full text-center py-3 px-6 rounded-lg font-semibold transition-colors ${
                                             plan.popular
                                                 ? 'bg-brand-primary text-white hover:bg-brand-primary-hover'

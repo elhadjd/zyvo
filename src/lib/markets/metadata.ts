@@ -18,10 +18,10 @@ function getMarketGeoTargets(marketCode: MarketCode): readonly string[] {
 }
 
 function getGeoRegion(market: ReturnType<typeof getMarket>): string {
-  const country = market.contact.address.country;
-  if (market.code === 'sn') return `SN-${country}`;
-  if (market.code === 'ci') return `CI-${country}`;
-  return `GN-${country === 'GN' ? 'C' : country}`;
+  if (market.code === 'sn') return 'SN-DK';
+  if (market.code === 'ci') return 'CI-AB';
+  if (market.code === 'gn') return 'GN-C';
+  return 'US-OH';
 }
 
 export function buildMarketBlogPostMetadata(
@@ -139,7 +139,7 @@ export function buildMarketMetadata(
     title: { absolute: absoluteTitle },
     alternates: {
       canonical: canonicalUrl,
-      languages: getMarketAlternates(path),
+      languages: getMarketAlternates(path, marketCode),
     },
     openGraph: {
       ...base.openGraph,

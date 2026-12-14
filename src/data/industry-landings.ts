@@ -29,8 +29,8 @@ export const industryLandings: IndustryLanding[] = [
     metaDescription:
       'Manage appointments, customer queues, SMS notifications, inventory, and POS for your salon. ZYVO helps US salons run smoother every day.',
     keywords: 'salon management software, salon POS, salon appointment software, salon queue SMS USA',
-    heroImage: '/images/modules/appointment/zyvo-appointment-scheduling-calendar.png',
-    heroImageAlt: 'ZYVO salon management software — appointment scheduling and customer queue',
+    heroImage: getModuleHeroImage('customer-queue-management'),
+    heroImageAlt: 'ZYVO salon management software — live walk-in queue control, appointment scheduling, and SMS alerts',
     features: [
       { title: 'Appointment scheduling', description: 'Online booking, reminders, and calendar views for every stylist.' },
       { title: 'Walk-in queue & SMS', description: 'Digital queue with automatic text updates on wait time and service progress.' },
@@ -62,8 +62,8 @@ export const industryLandings: IndustryLanding[] = [
     metaDescription:
       'Walk-in queues, SMS wait-time alerts, appointments, and POS for US barbershops. Keep clients informed and your team organized.',
     keywords: 'barbershop software, barbershop POS, barbershop queue management, barbershop appointment app USA',
-    heroImage: '/images/modules/appointment/zyvo-appointment-scheduling-calendar.png',
-    heroImageAlt: 'ZYVO barbershop software — appointment scheduling and walk-in queue management',
+    heroImage: getModuleHeroImage('customer-queue-management'),
+    heroImageAlt: 'ZYVO barbershop software — live digital walk-in queue tickets and chair assignment',
     features: [
       { title: 'Walk-in queue display', description: 'Show live wait times on screen and send SMS when a client is up next.' },
       { title: 'Quick POS checkout', description: 'Process cuts, add-ons, and product sales in seconds.' },
@@ -95,15 +95,15 @@ export const industryLandings: IndustryLanding[] = [
     metaDescription:
       'Restaurant POS with table management, order flow, inventory, and staff scheduling. Built for US restaurants and cafés.',
     keywords: 'restaurant POS system, restaurant management software, table management POS USA',
-    heroImage: getModuleHeroImage('point-of-sale'),
-    heroImageAlt: 'ZYVO restaurant POS system — table management and order flow',
+    heroImage: getModuleHeroImage('restaurant-pos'),
+    heroImageAlt: 'ZYVO restaurant POS system — dining room table management, takeaway, and kitchen display (KDS)',
     features: [
       { title: 'Table management', description: 'Floor plans, table status, and turn-time tracking for dine-in.' },
       { title: 'Order & kitchen flow', description: 'Send orders to the kitchen and track preparation status.' },
       { title: 'Menu & modifiers', description: 'Flexible menus with sizes, add-ons, and combo options.' },
       { title: 'Inventory tracking', description: 'Monitor ingredients and get alerts before you run out.' },
       { title: 'Staff & shifts', description: 'Schedule servers and kitchen staff with role-based access.' },
-      { title: 'Delivery integrations', description: 'Uber Eats, DoorDash, and Grubhub integrations in development.' },
+      { title: 'Delivery & takeout', description: 'Manage takeaway counter orders and dispatch deliveries from one terminal.' },
     ],
     benefits: [
       'Faster table turns with clear order status',
@@ -114,7 +114,7 @@ export const industryLandings: IndustryLanding[] = [
     faqs: [
       { question: 'Does ZYVO support dine-in and takeout?', answer: 'Yes. Handle dine-in tables, takeout orders, and counter service from the same POS.' },
       { question: 'Can I manage multiple restaurant locations?', answer: 'Yes. Multi-location support lets you compare performance across sites.' },
-      { question: 'When will delivery integrations be available?', answer: 'Integrations with Uber Eats, DoorDash, and Grubhub are actively in development. Contact us for the latest timeline.' },
+      { question: 'Does ZYVO include a Kitchen Display System (KDS)?', answer: 'Yes. Orders sent from dine-in tables or takeaway appear immediately on the Kitchen terminal.' },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const industryLandings: IndustryLanding[] = [
       'Retail POS, inventory management, customer CRM, and reporting for US boutiques and retail stores. Simple, cloud-based, mobile-ready.',
     keywords: 'retail management software, retail POS, boutique software, inventory retail USA',
     heroImage: getModuleHeroImage('point-of-sale'),
-    heroImageAlt: 'ZYVO retail management software — POS and inventory dashboard',
+    heroImageAlt: 'ZYVO retail management software — POS checkout with active USD cart and inventory sync',
     features: [
       { title: 'Retail POS', description: 'Fast checkout with barcode scanning, discounts, and returns.' },
       { title: 'Inventory control', description: 'Real-time stock levels, variants, and low-stock alerts.' },
@@ -161,8 +161,8 @@ export const industryLandings: IndustryLanding[] = [
     metaDescription:
       'Appointment scheduling, patient management, invoicing, and staff tools for US clinics and medical offices. Cloud-based and easy to use.',
     keywords: 'clinic management software, medical office software, clinic scheduling USA, small clinic software',
-    heroImage: '/images/modules/appointment/zyvo-appointment-scheduling-calendar.png',
-    heroImageAlt: 'ZYVO clinic management software — appointment scheduling calendar',
+    heroImage: getModuleHeroImage('scheduling'),
+    heroImageAlt: 'ZYVO clinic management software — appointment scheduling calendar and walk-in queue',
     features: [
       { title: 'Appointment scheduling', description: 'Book visits, manage provider calendars, and reduce no-shows with reminders.' },
       { title: 'Patient records', description: 'Store contact info, visit notes, and history in organized profiles.' },

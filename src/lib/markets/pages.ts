@@ -9,6 +9,7 @@ import MarketContactPage from '@/views/markets/MarketContactPage';
 import MarketFaqPage from '@/views/markets/MarketFaqPage';
 import MarketDemoPage from '@/views/markets/MarketDemoPage';
 import MarketSolutionsPage from '@/views/markets/MarketSolutionsPage';
+import MarketIndustriesHubPage from '@/views/markets/MarketIndustriesHubPage';
 import MarketIndustryPage from '@/views/markets/MarketIndustryPage';
 import MarketSolutionDetailPage from '@/views/markets/MarketSolutionDetailPage';
 import MarketGettingStartedPage from '@/views/markets/MarketGettingStartedPage';
@@ -58,8 +59,8 @@ const GN_PAGES: MarketPageDefinition[] = [
   { slug: ['erp', ':industry', ':city'], pageKey: 'erp', component: MarketLocalErpPageServer },
   { slug: ['erp', ':industry'], pageKey: 'erp', component: ProgrammaticPageServer },
   { slug: ['solutions'], pageKey: 'solutions', component: MarketSolutionsPage },
-  { slug: ['industries'], pageKey: 'solutions', component: MarketSolutionsPage },
-  { slug: ['industries', ':industry'], pageKey: 'solutions', component: MarketIndustryPage },
+  { slug: ['industries'], pageKey: 'industries', component: MarketIndustriesHubPage },
+  { slug: ['industries', ':industry'], pageKey: 'industries', component: MarketIndustryPage },
   { slug: ['solutions', ':solution'], pageKey: 'solutions', component: MarketSolutionDetailPage },
   { slug: ['outils'], pageKey: 'tools', component: MarketTaxToolsHubPage },
   { slug: ['outils', ':calculator'], pageKey: 'tools', component: MarketToolPage },

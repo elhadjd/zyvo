@@ -1,8 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
-
 export type ScreenshotVariant = 'hero' | 'card' | 'compact' | 'gallery';
 
 interface ProductScreenshotProps {
@@ -12,6 +9,7 @@ interface ProductScreenshotProps {
   priority?: boolean;
   className?: string;
   caption?: string;
+  domain?: string;
 }
 
 const variantStyles: Record<ScreenshotVariant, string> = {
@@ -28,8 +26,10 @@ export default function ProductScreenshot({
   priority = false,
   className,
   caption,
+  domain,
 }: ProductScreenshotProps) {
-  const [loaded, setLoaded] = useState(false);
+  const resolvedDomain =
+    domain ?? (src.includes('zyvo-marketplace-') ? 'marketplace.zyvoerp.com' : 'app.zyvoerp.com');
 
   return (
     <figure className={`group relative ${className ?? ''}`}>
@@ -50,40 +50,30 @@ export default function ProductScreenshot({
             <span className="w-2.5 h-2.5 rounded-full bg-green-400/90" />
           </div>
           <div className="flex-1 mx-2">
-            <div className="h-5 max-w-[200px] mx-auto rounded-md bg-gray-200/80 dark:bg-gray-700/80 text-[10px] text-gray-400 dark:text-gray-500 flex items-center justify-center truncate px-2">
-              app.zyvoerp.com
+            <div className="h-5 max-w-[220px] mx-auto rounded-md bg-gray-200/80 dark:bg-gray-700/80 text-[10px] text-gray-500 dark:text-gray-400 flex items-center justify-center truncate px-2 font-medium">
+              {resolvedDomain}
             </div>
           </div>
         </div>
 
         {/* Screenshot */}
         <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-gray-800 dark:to-gray-900">
-          {!loaded && (
-            <div className="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-700" aria-hidden="true" />
-          )}
-          <Image
+          <img
             src={src}
             alt={alt}
             title={alt}
-            fill
-            sizes={
-              variant === 'hero'
-                ? '(max-width: 768px) 100vw, 50vw'
-                : variant === 'card'
-                  ? '(max-width: 768px) 100vw, 33vw'
-                  : '400px'
-            }
-            className={`object-cover object-top transition-all duration-700 ${
-              loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
-            } group-hover:scale-[1.01]`}
-            priority={priority}
-            onLoad={() => setLoaded(true)}
+            width={1440}
+            height={900}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
           />
         </div>
       </div>
 
       {caption && (
-        <figcaption className="mt-3 text-center text-xs text-gray-500 dark:text-gray-400">
+        <figcaption className="mt-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">
           {caption}
         </figcaption>
       )}

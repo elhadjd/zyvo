@@ -160,5 +160,116 @@ export const gnBlogPosts: MarketBlogPost[] = [
       'Étape 5 : Analysez vos rapports après 30 jours. Vous découvrirez probablement vos produits les plus rentables, vos heures de pointe et les fuites de trésorerie que le cahier ne révélait pas.',
       'La digitalisation n\'est pas réservée aux grandes entreprises. Une boutique de quartier à Conakry peut être opérationnelle sur ZYVO en moins d\'une journée, avec un essai gratuit de 7 jours.',
     ],
+    internalLinks: [
+      { title: 'Demander une démonstration', url: '/demo', anchorText: 'Réserver une démo ZYVO Guinée' },
+      { title: 'Caisse POS Conakry', url: '/solutions/point-of-sale', anchorText: 'Découvrir la caisse POS' },
+    ],
+  },
+  {
+    slug: 'whatsapp-business-crm-ventes-pme-guinee',
+    title: 'WhatsApp Business CRM en Guinée : transformer ses conversations en ventes à Conakry',
+    excerpt:
+      'Comment centraliser son numéro WhatsApp sur plusieurs vendeurs, lancer des campagnes groupes et automatiser les réponses clients 24h/24.',
+    metaTitle:
+      'WhatsApp Business CRM Guinée — Vendre plus à Conakry | Blog ZYVO',
+    metaDescription:
+      'Guide pratique WhatsApp Business CRM pour PME en Guinée : boîte partagée multi-agents, campagnes groupes, réponses IA et suivi des commandes en GNF.',
+    keywords:
+      'WhatsApp Business Guinée, CRM WhatsApp Conakry, boîte partagée WhatsApp PME Guinée, campagnes WhatsApp commerce Conakry',
+    author: 'Équipe ZYVO Guinée',
+    date: '2026-11-12',
+    readTime: '7 min',
+    category: 'Marketing',
+    content: [
+      'À Conakry comme à Kindia, Labé ou Kankan, WhatsApp est devenu le premier canal commercial entre une PME et ses clients. Qu\'il s\'agisse de vérifier la disponibilité d\'un article à Madina, de réserver une table à Kipé ou de commander une livraison à Ratoma, tout passe par la messagerie.',
+      'Pourtant, gérer les ventes sur un seul téléphone portable bloque rapidement la croissance : messages non lus aux heures de pointe, perte de l\'historique quand un vendeur quitte l\'entreprise et impossibilité de mesurer le chiffre d\'affaires généré.',
+      'Avec le Hub WhatsApp Business intégré à ZYVO ERP, plusieurs commerciaux et réceptionnistes répondent simultanément sur le même numéro officiel de l\'entreprise. Chaque conversation affiche la fiche client, ses factures en GNF et ses commandes précédentes.',
+      'Vous pouvez également animer vos groupes clients et diffuser des campagnes ciblées (nouveaux arrivages, promotions du week-end, rappels de rendez-vous) tout en suivant les statistiques de lecture et de réponse en temps réel.',
+      'Enfin, l\'agent IA DeepSeek intégré répond instantanément aux questions fréquentes le soir et le dimanche (horaires, tarifs, stock disponible) et transfère les demandes complexes à votre équipe dès l\'ouverture.',
+    ],
+    faq: [
+      {
+        question: 'Plusieurs vendeurs à Conakry peuvent-ils répondre sur le même numéro WhatsApp ?',
+        answer:
+          'Oui. La boîte de réception partagée ZYVO permet à toute votre équipe commerciale de collaborer sur un numéro unique avec attribution des conversations.',
+      },
+      {
+        question: 'Peut-on envoyer des promotions ciblées en GNF à nos clients ?',
+        answer:
+          'Oui. Vous segmentez vos clients par historique d\'achat dans le CRM ZYVO et diffusez vos campagnes WhatsApp ou SMS avec suivi des conversions.',
+      },
+    ],
+    internalLinks: [
+      { title: 'Hub WhatsApp Business Guinée', url: '/solutions/whatsapp-business-hub', anchorText: 'Découvrir le Hub WhatsApp ZYVO' },
+      { title: 'Studio Marketing IA', url: '/solutions/ai-marketing-studio', anchorText: 'Automatiser ses réponses avec l\'IA' },
+    ],
+  },
+  {
+    slug: 'marketing-ia-facebook-shopping-marketplace-conakry',
+    title: 'Vendre en ligne en Guinée : Boutique E-Commerce, Facebook Shopping et Marketplace',
+    excerpt:
+      'Synchronisez votre stock physique à Conakry avec Facebook, Instagram, votre boutique web et ZYVO Marketplace sans double saisie.',
+    metaTitle:
+      'E-Commerce, Facebook Shopping & Marketplace en Guinée | Blog ZYVO',
+    metaDescription:
+      'Comment vendre en ligne à Conakry et en Guinée en synchronisant votre stock POS avec Facebook Shopping, une boutique e-commerce et ZYVO Marketplace.',
+    keywords:
+      'vendre en ligne Guinée, boutique e-commerce Conakry, Facebook Shopping Guinée, marketplace Conakry, dropshipping Guinée',
+    author: 'Équipe ZYVO Guinée',
+    date: '2026-10-19',
+    readTime: '8 min',
+    category: 'Ventes',
+    content: [
+      'Les consommateurs guinéens comparent et commandent de plus en plus sur Facebook, Instagram et les marketplaces avant même de se déplacer en boutique à Kaloum ou Lambanyi. Mais publier des photos manuellement sans lien avec le stock réel provoque vite des ventes d\'articles déjà épuisés.',
+      'En connectant votre catalogue ZYVO ERP à Facebook Pages et Meta Commerce, vos produits, prix en GNF et disponibilités se mettent à jour automatiquement. Lorsqu\'un dernier article est vendu à la caisse POS en magasin, il n\'est plus proposé en rupture sur votre boutique en ligne.',
+      'ZYVO vous offre aussi en un clic une vitrine e-commerce dédiée ainsi que la publication directe sur ZYVO Marketplace (marketplace.zyvoerp.com) pour toucher de nouveaux acheteurs particuliers et professionnels.',
+      'Pour les entrepreneurs souhaitant élargir leur catalogue sans immobiliser de trésorerie, le module Dropshipping CJ & AliExpress permet d\'importer des milliers de références fournisseurs avec calcul automatique de marge.',
+    ],
+    faq: [
+      {
+        question: 'Le stock est-il partagé entre la caisse en boutique et le site e-commerce ?',
+        answer:
+          'Oui. Toute vente encaissée au comptoir ou commandée en ligne décrémente instantanément le même stock centralisé dans ZYVO.',
+      },
+    ],
+    internalLinks: [
+      { title: 'ZYVO Marketplace Guinée', url: '/solutions/marketplace', anchorText: 'Vendre sur ZYVO Marketplace' },
+      { title: 'Facebook & Meta Commerce', url: '/solutions/meta-facebook-shopping', anchorText: 'Synchroniser Facebook Shopping' },
+      { title: 'Boutique E-Commerce', url: '/solutions/online-store', anchorText: 'Créer sa boutique en ligne' },
+    ],
+  },
+  {
+    slug: 'caisse-pos-restaurant-ecran-cuisine-kds-conakry',
+    title: 'POS Restaurant et Écran Cuisine (KDS) à Conakry : accélérer le service et contrôler la marge',
+    excerpt:
+      'Plan de salle tactile, commandes à emporter, écran cuisine KDS et suivi du stock boissons/ingrédients pour restaurants et cafés en Guinée.',
+    metaTitle:
+      'Logiciel Caisse POS Restaurant & KDS Conakry | Blog ZYVO',
+    metaDescription:
+      'Optimisez votre restaurant, café ou fast-food à Conakry : plan de tables, écran cuisine KDS, encaissement Orange Money et contrôle des stocks en GNF.',
+    keywords:
+      'logiciel restaurant Conakry, caisse POS restaurant Guinée, écran cuisine KDS Conakry, gestion maquis restaurant Guinée',
+    author: 'Équipe ZYVO Guinée',
+    date: '2026-09-24',
+    readTime: '6 min',
+    category: 'Opérations',
+    content: [
+      'Aux heures de pointe dans les restaurants, cafés, boulangeries et maquis modernes de Conakry (Kipé, Dixinn, Kaloum, Nongo), les bons papier perdus entre la salle et la cuisine rallongent l\'attente et génèrent des erreurs d\'addition.',
+      'Le module POS Restaurant & KDS de ZYVO remplace les carnets papier par un plan de salle interactif sur tablette ou ordinateur. Le serveur ouvre la table, saisit les plats et options de cuisson, et envoie instantanément la commande sur l\'écran cuisine (Kitchen Display System).',
+      'En cuisine, le chef visualise chaque ticket par ordre d\'arrivée avec chronomètre en direct et valide les plats prêts en un toucher. Les ventes à emporter et livraisons sont distinguées clairement sur le même écran.',
+      'À la clôture de caisse, le gérant contrôle en un coup d\'œil la répartition entre espèces GNF, Orange Money et MTN MoMo, ainsi que la déduction automatique des boissons et matières premières en stock.',
+    ],
+    faq: [
+      {
+        question: 'Peut-on diviser une addition ou encaisser moitié espèces, moitié Orange Money ?',
+        answer:
+          'Oui. La caisse restaurant ZYVO gère le partage de note par convive et les paiements mixtes en GNF avec journal de caisse détaillé.',
+      },
+    ],
+    internalLinks: [
+      { title: 'POS Restaurant & KDS Guinée', url: '/solutions/restaurant-pos', anchorText: 'Voir le module Restaurant & KDS' },
+      { title: 'ERP Restaurants Conakry', url: '/erp/restaurants/conakry', anchorText: 'Solution ERP Restaurants à Conakry' },
+    ],
   },
 ];
+

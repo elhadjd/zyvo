@@ -20,6 +20,7 @@ import JsonLd from '@/components/JsonLd';
 import {
   getMarketOrganizationSchema,
   getMarketSoftwareSchema,
+  getMarketSolutionSoftwareSchema,
   getMarketWebSiteSchema,
   getMarketLocalBusinessSchema,
   getMarketOfferCatalogSchema,
@@ -29,6 +30,8 @@ import {
   getBreadcrumbSchema,
   getWebApplicationSchema,
 } from '@/data/structured-data';
+import { getMarketSolutionContent } from '@/data/markets/solution-content';
+import { getModuleHeroImage } from '@/data/module-images';
 import { getTaxConfig, getCalculatorBySlug } from '@/data/tax-calculators/config';
 import { getCodeConfig, getCodeGeneratorBySlug } from '@/data/code-generators/config';
 import { getInvoiceConfig, isInvoiceSlug } from '@/data/invoice-generator/config';
@@ -127,6 +130,23 @@ function buildPageSchemas(
         datePublished: p.date,
       })),
     });
+  } else if (slug[0] === 'solutions' && slug.length === 2) {
+    const solutionContent = getMarketSolutionContent(marketCode, slug[1]);
+    if (solutionContent && pageSeo) {
+      const heroImage = getModuleHeroImage(slug[1] as Parameters<typeof getModuleHeroImage>[0]);
+      schemas.push(
+        getMarketSolutionSoftwareSchema(market, {
+          name: solutionContent.title,
+          description: solutionContent.subtitle,
+          url: `${SITE_URL}${pageSeo.path}`,
+          screenshotPath: heroImage,
+          features: solutionContent.features,
+        })
+      );
+      if (solutionContent.faqs.length > 0) {
+        schemas.push(getFAQSchema(solutionContent.faqs));
+      }
+    }
   } else if (pageSeo && (slug[0] === 'solutions' || slug[0] === 'industries')) {
     schemas.push(
       getMarketServiceSchema(market, {

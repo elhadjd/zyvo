@@ -86,13 +86,13 @@ export const portfolioProjects: PortfolioProject[] = [
     highlight: 'Live client site',
   },
   {
-    name: 'SIGESC',
-    url: 'https://sisgesc.net',
-    category: 'All-in-One Business Management Software',
+    name: 'ZYVO Cloud ERP',
+    url: 'https://app.zyvoerp.com',
+    category: 'All-in-One Cloud ERP & POS Web Application',
     description:
-      'A complete business management platform — sales, inventory, customers, finances, and daily operations in one system. Built for owners who want full control without juggling multiple tools.',
-    tags: ['Custom Software', 'Business Management', 'Web Application', 'All-in-One'],
-    highlight: 'End-to-end system',
+      'A 22-module business management platform — Cloud POS, Restaurant KDS, WhatsApp CRM, AI Marketing, Multi-Store Inventory, Invoicing, Payroll, and REST APIs in one system.',
+    tags: ['Cloud ERP', 'POS & KDS', 'WhatsApp CRM', 'Multi-Company API'],
+    highlight: 'Flagship SaaS platform',
   },
   {
     name: 'Espaço Estético Malaca',
@@ -104,13 +104,13 @@ export const portfolioProjects: PortfolioProject[] = [
     highlight: 'Brand-forward design',
   },
   {
-    name: 'SIGESC Admin Panel',
-    url: 'https://admin.sisgesc.net',
-    category: 'Business Operations Dashboard',
+    name: 'ZYVO Marketplace',
+    url: 'https://marketplace.zyvoerp.com',
+    category: 'Multi-Vendor E-Commerce Marketplace',
     description:
-      'The secure administrative backend for SIGESC — dashboards, user management, reporting, and day-to-day business operations in one organized control center.',
-    tags: ['Admin Panel', 'Dashboard', 'Role-Based Access', 'Custom Backend'],
-    highlight: 'Operations hub',
+      'A high-conversion B2C/B2B marketplace connected natively to ZYVO ERP — real-time vendor catalog publishing, category search, and order synchronization.',
+    tags: ['Marketplace', 'E-Commerce', 'Catalog Sync', 'Full-Stack Web'],
+    highlight: 'Multi-vendor commerce',
   },
 ];
 
@@ -160,7 +160,7 @@ function buildServicesEn(): DevelopmentService[] {
         'custom software development USA, business web application, custom admin panel, SMB software development, booking system development, custom ERP development, web app developer Ohio, all-in-one business software',
       headline: 'Custom systems built around how your business actually works',
       subheadline:
-        'Off-the-shelf software forces compromises. We build web applications, admin dashboards, and all-in-one management systems tailored to your workflows — like SIGESC at sisgesc.net and the admin panels we have shipped for real clients.',
+        'Off-the-shelf software forces compromises. We build web applications, admin dashboards, and all-in-one management systems tailored to your workflows — backed by the same engineering team behind ZYVO Cloud ERP (app.zyvoerp.com) and ZYVO Marketplace.',
       icon: 'code',
       priceFrom: p.softwareFrom,
       priceLabel: formatDevPriceFrom('us', p.softwareFrom),
@@ -170,7 +170,7 @@ function buildServicesEn(): DevelopmentService[] {
         { title: 'Workflow-driven design', description: 'We map your real processes first — then build software that matches how your team works, not the other way around.' },
         { title: 'Secure admin dashboards', description: 'Role-based access, audit trails, and organized data views so owners and managers stay in control.' },
         { title: 'Scalable cloud architecture', description: 'Modern stacks that grow with your business — APIs, integrations, and multi-user support built in from the start.' },
-        { title: 'Proven delivery', description: 'See our live work: SIGESC all-in-one business management at sisgesc.net and its admin panel at admin.sisgesc.net.' },
+        { title: 'Proven delivery', description: 'See our live work: ZYVO Cloud ERP at app.zyvoerp.com and ZYVO Multi-Vendor Marketplace at marketplace.zyvoerp.com.' },
       ],
       includes: ['Discovery & requirements workshop', 'UI/UX design for web & admin views', 'Custom database & API development', 'User roles & permissions', 'Deployment & documentation', '60 days post-launch support'],
       faqs: [
@@ -260,7 +260,7 @@ function buildServicesFr(code: MarketCode): DevelopmentService[] {
       metaDescription: `Applications web, tableaux de bord admin et ERP pour PME en ${country}. Réservations, gestion stock, facturation — à partir de ${formatDevPrice(resolved, p.softwareFrom)}. Livraison professionnelle à ${city}.`,
       keywords: `développement logiciel ${country}, application web PME ${city}, logiciel gestion ${city}, ERP sur mesure ${country}, tableau de bord entreprise, logiciel boutique ${city}, système gestion stock ${country}`,
       headline: 'Des outils numériques adaptés à vos processus réels',
-      subheadline: `Fini les compromis avec des logiciels génériques. Nous développons des applications web, des panneaux d'administration et des systèmes de gestion — comme SIGESC (sisgesc.net), déjà en production pour des clients réels.`,
+      subheadline: `Fini les compromis avec des logiciels génériques. Nous développons des applications web, des panneaux d'administration et des systèmes de gestion — conçus par l'équipe d'ingénierie de ZYVO Cloud ERP (app.zyvoerp.com).`,
       icon: 'code',
       priceFrom: p.softwareFrom,
       priceLabel: formatDevPriceFrom(resolved, p.softwareFrom),
@@ -272,13 +272,13 @@ function buildServicesFr(code: MarketCode): DevelopmentService[] {
         { title: 'Conception par les workflows', description: 'Nous cartographions vos processus avant de coder — le logiciel s\'adapte à votre équipe.' },
         { title: 'Tableaux de bord sécurisés', description: 'Accès par rôles, traçabilité et vues organisées pour les dirigeants et managers.' },
         { title: 'Architecture cloud évolutive', description: 'APIs, intégrations et support multi-utilisateurs dès le départ.' },
-        { title: 'Livraisons prouvées', description: 'Portfolio en ligne : SIGESC (sisgesc.net) et son panneau admin (admin.sisgesc.net).' },
+        { title: 'Livraisons prouvées', description: 'Plateformes en production : ZYVO Cloud ERP (app.zyvoerp.com) et ZYVO Marketplace (marketplace.zyvoerp.com).' },
       ],
       includes: ['Atelier découverte & cahier des charges', 'Design UI/UX web & admin', 'Base de données & API sur mesure', 'Rôles & permissions utilisateurs', 'Déploiement & documentation', '60 jours de support post-lancement'],
       faqs: [
         { question: `Quel budget pour un logiciel sur mesure en ${country} ?`, answer: `Les projets dépassent souvent 80 millions FG ou 8 millions FCFA selon la complexité. ZYVO démarre à partir de ${formatDevPrice(resolved, p.softwareFrom)} avec un cadrage transparent avant développement.` },
         { question: 'Quels types de systèmes développez-vous ?', answer: 'Plateformes de gestion tout-en-un, réservations en ligne, portails clients, tableaux de bord stock, panneaux multi-sites pour retail, restaurants, salons et services.' },
-        { question: 'Peut-on intégrer avec ZYVO ERP ?', answer: 'Oui. Nous pouvons connecter vos modules personnalisés à ZYVO si vous utilisez ou prévoyez d\'utiliser notre plateforme de gestion.' },
+        { question: 'Peut-on intégrer avec ZYVO ERP ?', answer: 'Oui. Nous pouvons connecter vos modules personnalisés à ZYVO via nos 18 APIs REST et Webhooks.' },
       ],
     },
     {
@@ -320,7 +320,7 @@ function buildHubEn(): DevelopmentHubContent {
     path: '/development-services',
     metaTitle: `Web Design & Custom Software USA — Sites from ${formatDevPrice('us', p.websiteStarter)} | ZYVO`,
     metaDescription:
-      `ZYVO builds SEO-optimized websites, custom business software & maintenance for US small businesses. Websites from ${formatDevPrice('us', p.websiteStarter)}, systems from ${formatDevPrice('us', p.softwareFrom)}. Live portfolio: BB Salon Suites, SIGESC.`,
+      `ZYVO builds SEO-optimized websites, custom business software & maintenance for US small businesses. Websites from ${formatDevPrice('us', p.websiteStarter)}, systems from ${formatDevPrice('us', p.softwareFrom)}. Live portfolio: BB Salon Suites, ZYVO Cloud ERP & Marketplace.`,
     keywords:
       'web development services USA, custom website development, custom software development, website maintenance, small business web design, SEO website development, affordable web developer USA, Columbus web design, Ohio software development',
     headline: 'We build the digital tools your business deserves',
@@ -343,7 +343,7 @@ function buildHubEn(): DevelopmentHubContent {
       },
       {
         heading: 'Custom software for real business workflows',
-        body: 'Need more than a website? We develop booking systems, inventory dashboards, customer portals, and all-in-one management platforms like SIGESC (sisgesc.net). Our team maps your processes first, then builds software your staff will actually use — with role-based admin panels and secure cloud hosting.',
+        body: 'Need more than a website? We develop booking systems, inventory dashboards, customer portals, and all-in-one management platforms connected via ZYVO REST APIs. Our team maps your processes first, then builds software your staff will actually use — with role-based admin panels and secure cloud hosting.',
       },
       {
         heading: 'Ongoing maintenance so you stay secure',
@@ -396,7 +396,7 @@ function buildHubFr(code: MarketCode): DevelopmentHubContent {
       },
       {
         heading: `Logiciels de gestion sur mesure pour PME en ${country}`,
-        body: `Au-delà des sites web, nous développons des applications de gestion : caisse POS, suivi de stock, réservations en ligne, tableaux de bord admin et intégrations Orange Money / Wave. Comme SIGESC (sisgesc.net), nos logiciels sont conçus autour de vos processus réels — pas l'inverse.`,
+        body: `Au-delà des sites web, nous développons des applications de gestion : caisse POS, suivi de stock, réservations en ligne, tableaux de bord admin et intégrations Orange Money / Wave. À l'image de ZYVO Cloud ERP (app.zyvoerp.com), nos logiciels sont conçus autour de vos processus réels.`,
       },
       {
         heading: 'Maintenance et support technique continu',
@@ -484,7 +484,7 @@ function buildFaqsEn(): DevelopmentFaq[] {
   return [
     { question: 'Does ZYVO only sell software, or do you also build custom projects?', answer: 'Both. ZYVO is our cloud business management platform, and we also offer custom website development, custom business software, and maintenance services for clients who need tailored digital solutions.' },
     { question: 'Why are your development prices lower than many US agencies?', answer: 'We combine efficient processes, modern tooling, and a focused team to deliver quality work without the overhead of large agencies. Our pricing is intentionally competitive — typically 15–25% below comparable US market rates — while including SEO optimization that many agencies charge extra for.' },
-    { question: 'Can I see examples of websites and systems you have built?', answer: 'Yes. Explore our live portfolio: BB Salon Suites (bbsalonsuites.com), SIGESC (sisgesc.net), Espaço Estético Malaca (espaco-estetico-malaca.com), and the SIGESC admin panel (admin.sisgesc.net).' },
+    { question: 'Can I see examples of websites and systems you have built?', answer: 'Yes. Explore our live portfolio: BB Salon Suites (bbsalonsuites.com), ZYVO Cloud ERP (app.zyvoerp.com), Espaço Estético Malaca (espaco-estetico-malaca.com), and ZYVO Marketplace (marketplace.zyvoerp.com).' },
     { question: 'Is SEO included in website development?', answer: 'Yes. Every website we build includes technical SEO: semantic HTML, meta titles and descriptions, Open Graph tags, JSON-LD structured data, sitemap-ready structure, and performance optimization.' },
     { question: 'How do I get a quote for my project?', answer: 'Contact us at commercial@zyvoerp.com or call +1 (973) 524-9725. Share your goals, timeline, and any reference sites — we will respond with a clear scope and fixed or phased pricing.' },
   ];
@@ -495,7 +495,7 @@ function buildFaqsFr(code: MarketCode): DevelopmentFaq[] {
   return [
     { question: 'ZYVO vend-il uniquement son logiciel ou réalise-t-il aussi des projets sur mesure ?', answer: 'Les deux. ZYVO est notre plateforme ERP cloud, et nous proposons aussi la création de sites web, le développement de logiciels métier et la maintenance pour les entreprises qui ont besoin de solutions personnalisées.' },
     { question: `Pourquoi vos tarifs sont-ils compétitifs en ${country} ?`, answer: 'Nous combinons des processus efficaces, des outils modernes et une équipe focalisée pour livrer de la qualité sans la surcouche des grandes agences. Le SEO technique est inclus dans chaque site web.' },
-    { question: 'Puis-je voir des exemples de vos réalisations ?', answer: 'Oui. Portfolio en ligne : BB Salon Suites (bbsalonsuites.com), SIGESC (sisgesc.net), Espaço Estético Malaca (espaco-estetico-malaca.com) et le panneau admin SIGESC (admin.sisgesc.net).' },
+    { question: 'Puis-je voir des exemples de vos réalisations ?', answer: 'Oui. Portfolio en ligne : BB Salon Suites (bbsalonsuites.com), ZYVO Cloud ERP (app.zyvoerp.com), Espaço Estético Malaca (espaco-estetico-malaca.com) et ZYVO Marketplace (marketplace.zyvoerp.com).' },
     { question: 'Le référencement Google est-il inclus ?', answer: 'Oui. Chaque site inclut le SEO technique : HTML sémantique, meta tags, Open Graph, JSON-LD, structure sitemap et optimisation des performances.' },
     { question: 'Comment obtenir un devis ?', answer: `Contactez-nous via le formulaire sur /contact ou par email à commercial@zyvoerp.com. Décrivez votre projet — nous répondons avec un devis clair et un planning.` },
   ];

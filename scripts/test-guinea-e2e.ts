@@ -73,7 +73,7 @@ function runStructuralTests() {
   assert('GN routePrefix /gn', gn.routePrefix === '/gn');
   assert('GN locale fr-GN', gn.hreflang === 'fr-GN');
 
-  assert('11 módulos ERP definidos', MARKET_SOLUTION_SLUGS.length === 11, `${MARKET_SOLUTION_SLUGS.length} módulos`);
+  assert('22 módulos ERP definidos', MARKET_SOLUTION_SLUGS.length === 22, `${MARKET_SOLUTION_SLUGS.length} módulos`);
 
   for (const code of ACTIVE_MARKETS) {
     const market = getMarket(code);
@@ -101,7 +101,7 @@ function runStructuralTests() {
     }
 
     const posts = getMergedMarketBlogPosts(code);
-    assert(`Blog posts merged ${code.toUpperCase()}`, posts.length >= 3, `${posts.length} artigos`);
+    assert(`Blog posts merged ${code.toUpperCase()}`, posts.length >= 8, `${posts.length} artigos`);
 
     for (const post of posts.slice(0, 3)) {
       const meta = buildMarketBlogPostMetadata(code, post);
@@ -158,12 +158,22 @@ async function fetchStatus(path: string, init?: RequestInit): Promise<{ status: 
 async function runHttpTests() {
   console.log('\n🌐 Testes HTTP (servidor: ' + BASE_URL + ')\n');
 
+  const usHome = await fetchStatus('/');
+  assert('GET / (US Home) → 200', usHome.status === 200, `status ${usHome.status}`);
+  assert('US Home <html lang="en">', usHome.body.includes('<html lang="en"'));
+
+  for (const moduleSlug of MARKET_SOLUTION_SLUGS) {
+    const usSol = await fetchStatus(`/solutions/${moduleSlug}`);
+    assert(`GET /solutions/${moduleSlug} → 200`, usSol.status === 200, `status ${usSol.status}`);
+  }
+
   for (const code of ACTIVE_MARKETS) {
     const prefix = `/${code}`;
     const market = getMarket(code);
 
     const home = await fetchStatus(prefix);
     assert(`GET ${prefix} → 200`, home.status === 200, `status ${home.status}`);
+    assert(`${code.toUpperCase()} <html lang="fr">`, home.body.includes('<html lang="fr"'));
     assert(
       `${code.toUpperCase()} home contém país`,
       home.body.includes(market.countryNameLocal) || home.body.includes(market.countryName)
@@ -176,12 +186,13 @@ async function runHttpTests() {
       `${prefix}/contact`,
       `${prefix}/faq`,
       `${prefix}/demo`,
-      `${prefix}/getting-started`,
       `${prefix}/blog`,
       `${prefix}/solutions`,
       `${prefix}/industries`,
       `${prefix}/industries/retail`,
       `${prefix}/industries/restaurants`,
+      `${prefix}/outils`,
+      `${prefix}/services`,
     ];
 
     for (const path of corePages) {
@@ -196,10 +207,10 @@ async function runHttpTests() {
       contactPage.body.includes('Contactez') || contactPage.body.includes('contact')
     );
 
-    const gettingStarted = await fetchStatus(`${prefix}/getting-started`);
+    const gettingStartedRes = await fetch(`${BASE_URL}${prefix}/getting-started`, { redirect: 'manual' });
     assert(
-      `${code.toUpperCase()} signup localized`,
-      gettingStarted.body.includes('Commencer avec ZYVO') || gettingStarted.body.includes('Essai gratuit 7 jours')
+      `${code.toUpperCase()} getting-started → 307 external signup`,
+      gettingStartedRes.status === 307 && (gettingStartedRes.headers.get('location') ?? '').includes('zyvoerp.com')
     );
 
     const partnerships = await fetchStatus(`${prefix}/partnerships`);
@@ -219,7 +230,7 @@ async function runHttpTests() {
     }
 
     const posts = getMergedMarketBlogPosts(code);
-    for (const post of posts.slice(0, 3)) {
+    for (const post of posts.slice(0, 4)) {
       const path = `${prefix}/blog/${post.slug}`;
       const { status, body } = await fetchStatus(path);
       assert(`GET ${path} → 200`, status === 200);
@@ -246,6 +257,17 @@ async function runHttpTests() {
 
     const rss = await fetchStatus(`/api/markets/${code}/blog/rss`);
     assert(`GET /api/markets/${code}/blog/rss → 200`, rss.status === 200);
+
+    const publicRss = await fetchStatus(`${prefix}/blog/rss.xml`);
+    assert(`GET ${prefix}/blog/rss.xml → 200`, publicRss.status === 200);
+  }
+
+  const usRss = await fetchStatus('/blog/rss.xml');
+  assert('GET /blog/rss.xml → 200', usRss.status === 200);
+
+  for (const discoveryPath of ['/llms.txt', '/llms-full.txt', '/ai.txt', '/brand.txt', '/identity.json', '/manifest.webmanifest', '/og-image.png']) {
+    const disc = await fetchStatus(discoveryPath);
+    assert(`GET ${discoveryPath} → 200`, disc.status === 200, `status ${disc.status}`);
   }
 
   const aoHome = await fetchStatus('/ao');
@@ -256,14 +278,27 @@ async function runHttpTests() {
   assert('Sitemap referencia GN', sitemap.body.includes('/gn'));
   assert('Sitemap referencia SN', sitemap.body.includes('/sn'));
   assert('Sitemap referencia CI', sitemap.body.includes('/ci'));
-  assert('Sitemap inclui local ERP', sitemap.body.includes('/erp/restaurants/conakry') || sitemap.body.includes('/erp/restaurants/dakar') || sitemap.body.includes('/erp/restaurants/abidjan'));
+  assert('Sitemap sem /getting-started 307', !sitemap.body.includes('/getting-started'));
+  assert('Sitemap sem /ao 404', !sitemap.body.includes('/ao/'));
+  assert('Sitemap inclui whatsapp-business-hub', sitemap.body.includes('/solutions/whatsapp-business-hub'));
+  assert('Sitemap inclui local ERP', sitemap.body.includes('/erp/restaurants/conakry') && sitemap.body.includes('/erp/restaurants/dakar') && sitemap.body.includes('/erp/restaurants/abidjan'));
   assert('Sitemap inclui partnerships', sitemap.body.includes('/partnerships'));
 
   const sitemapCountries = await fetchStatus('/sitemap-countries.xml');
   assert('GET /sitemap-countries.xml → 200', sitemapCountries.status === 200);
+  assert('Sitemap countries sem /ao', !sitemapCountries.body.includes('/ao'));
+
+  const sitemapCategories = await fetchStatus('/sitemap-categories.xml');
+  assert('GET /sitemap-categories.xml → 200', sitemapCategories.status === 200);
+  assert('Sitemap categories sem query params ?', !sitemapCategories.body.includes('?category='));
+
+  const sitemapProgrammatic = await fetchStatus('/sitemap-programmatic.xml');
+  assert('GET /sitemap-programmatic.xml → 200', sitemapProgrammatic.status === 200);
+  assert('Sitemap programmatic inclui cidades', sitemapProgrammatic.body.includes('/ci/erp/restaurants/abidjan'));
 
   const sitemapArticles = await fetchStatus('/sitemap-articles.xml');
   assert('GET /sitemap-articles.xml → 200', sitemapArticles.status === 200);
+  assert('Sitemap articles inclui post US', sitemapArticles.body.includes('zyvoerp.com/blog/'));
   assert('Sitemap articles inclui post GN', sitemapArticles.body.includes('/gn/blog/'));
   assert('Sitemap articles inclui post SN', sitemapArticles.body.includes('/sn/blog/'));
   assert('Sitemap articles inclui post CI', sitemapArticles.body.includes('/ci/blog/'));
@@ -272,6 +307,7 @@ async function runHttpTests() {
   const robots = await fetchStatus('/robots.txt');
   assert('GET /robots.txt → 200', robots.status === 200);
   assert('robots.txt tem Sitemap', robots.body.toLowerCase().includes('sitemap'));
+  assert('robots.txt Disallow /admin/', robots.body.includes('/admin/'));
 
   // Admin pages load (HTML)
   const adminLogin = await fetchStatus('/admin/ai-engine/login');

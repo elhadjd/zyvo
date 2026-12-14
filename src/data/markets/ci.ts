@@ -89,12 +89,12 @@ export const ciMarket: MarketConfig = {
       {
         title: 'Gestion multi-points de vente',
         description:
-          'Gérez plusieurs boutiques au Cocody, Plateau, Yopougon ou dans les régions depuis un seul tableau de bord. Stock, ventes et équipes centralisés.',
+          'Gérez plusieurs boutiques à Cocody, Plateau, Marcory, Yopougon ou dans les régions depuis un seul tableau de bord. Stock, ventes et équipes centralisés.',
       },
       {
         title: 'Facturation & conformité DGI',
         description:
-          'Générez des factures conformes avec NCC, suivez la TVA à 18 % et préparez vos déclarations pour la DGI Côte d\'Ivoire (DGI). Moins de paperasse, plus de visibilité sur votre marge.',
+          'Générez des factures conformes avec NCC (Compte contribuable), suivez la TVA à 18 % et préparez vos déclarations pour la DGI Côte d\'Ivoire. Moins de paperasse, plus de visibilité sur votre marge.',
       },
       {
         title: 'Formation & onboarding en français',
@@ -104,38 +104,38 @@ export const ciMarket: MarketConfig = {
       {
         title: 'Tarifs en FCFA',
         description:
-          'Plans transparents en FCFA, facturation mensuelle ou annuelle, sans surprise. Paiement par Orange Money, MTN MoMo, virement ou espèces via nos partenaires locaux.',
+          'Plans transparents en FCFA, facturation mensuelle ou annuelle, sans surprise. Paiement par Orange Money, MTN MoMo, Wave, virement ou espèces.',
       },
     ],
   },
   mobileMoney: {
     title: 'Paiements adaptés au marché ivoirien',
     subtitle:
-      'Au Côte d\'Ivoire, Orange Money et MTN MoMo dominent les paiements quotidiens. ZYVO s\'intègre aux habitudes de vos clients.',
+      'En Côte d\'Ivoire, Orange Money, MTN Mobile Money, Moov Money et Wave dominent les paiements quotidiens. ZYVO s\'adapte aux habitudes de vos clients.',
     methods: [
       {
         name: 'Orange Money',
         description:
-          'Le leader des paiements mobiles en Côte d\'Ivoire. Enregistrez les encaissements Orange Money à la caisse et réconciliez automatiquement votre journal en FCFA.',
+          'Référence incontournable en Côte d\'Ivoire. Enregistrez les encaissements Orange Money à la caisse et réconciliez automatiquement votre journal en FCFA.',
       },
       {
-        name: 'Orange Money',
+        name: 'MTN Mobile Money (MoMo)',
         description:
-          'Acceptez et tracez les paiements Orange Money. Idéal pour les boutiques, salons et restaurants à fort trafic à Abidjan et en région.',
+          'Acceptez et tracez chaque paiement MTN MoMo à la caisse comme en ligne. Idéal pour les boutiques, salons, maquis et pharmacies à Abidjan et Bouaké.',
       },
       {
-        name: 'Moov Money',
+        name: 'Moov Money & Wave',
         description:
-          'Suivez les paiements Moov Money dans le même journal de caisse. Adaptez-vous aux préférences de paiement de tous vos clients.',
+          'Suivez vos règlements Moov Money et Wave Côte d\'Ivoire dans le même journal de trésorerie pour offrir tous les choix à vos acheteurs.',
       },
       {
-        name: 'Espèces & virement',
+        name: 'Espèces & Banques locales',
         description:
-          'Gérez les paiements en espèces (FCFA) et les virements bancaires locaux (CBAO, Ecobank, BHS, Banque Atlantique) dans le même journal de caisse.',
+          'Gérez les espèces (FCFA) et vos comptes bancaires ivoiriens (SGCI, Ecobank CI, SIB, NSIA Banque, Banque Atlantique CI) dans un seul grand livre.',
       },
     ],
     note:
-      'Les intégrations directes Orange Money / Orange Money sont en déploiement progressif. Contactez-nous pour activer le module paiements mobiles dans votre région.',
+      'Tracez l\'ensemble de vos encaissements Mobile Money, espèces et virements par session caissier avec rapprochement financier complet en FCFA.',
   },
   industries: [
     {
@@ -191,32 +191,42 @@ export const ciMarket: MarketConfig = {
     {
       title: 'Caisse (POS) rapide',
       description:
-        'Encaissement en quelques secondes, tickets personnalisés, remises et gestion multi-caissiers — même sur tablette Android.',
+        'Encaissement en quelques secondes, tickets personnalisés, mode hors-ligne PWA et gestion multi-caissiers sur PC ou tablette.',
+    },
+    {
+      title: 'WhatsApp Business & IA',
+      description:
+        'Boîte de réception unifiée Cloud API, campagnes WhatsApp de masse, groupes clients et agent IA 24h/24.',
     },
     {
       title: 'Inventaire & stock',
       description:
-        'Alertes de rupture, inventaires, transferts entre magasins et valorisation du stock en temps réel en FCFA.',
+        'Alertes de rupture, dates de péremption, transferts inter-magasins et valorisation du stock en temps réel en FCFA.',
     },
     {
       title: 'Clients & fidélité',
       description:
-        'Historique d\'achats, crédit client, programmes de fidélité et campagnes SMS ciblées.',
+        'Fiche Client 360°, QR Code d\'inscription, crédit B2B, groupes clients et campagnes SMS bidirectionnelles.',
+    },
+    {
+      title: 'Marketplace & E-commerce',
+      description:
+        'Boutique en ligne synchronisée, Facebook Shopping, Dropshipping CJ/AliExpress et visibilité sur ZYVO Marketplace.',
     },
     {
       title: 'Employés & permissions',
       description:
-        'Horaires, rôles, commissions et contrôle d\'accès pour protéger vos données sensibles.',
+        'Pointage présence, rôles, commissions automatiques et calcul mensuel des salaires (ITS / CNPS).',
     },
     {
       title: 'Rendez-vous & file d\'attente',
       description:
-        'Prise de rendez-vous en ligne, notifications SMS et gestion de la salle d\'attente pour salons et cliniques.',
+        'Agenda en ligne par tranches de 30 min, tickets numériques de file d\'attente et alertes SMS pour salons et cliniques.',
     },
     {
       title: 'Comptabilité & rapports',
       description:
-        'Journal des ventes, dépenses, marges, export Excel et tableaux de bord pour piloter votre activité en FCFA.',
+        'Trésorerie multi-banques, Coffre Fiscal TVA 18 %, prévisions à 90 jours et exports Excel/PDF SYSCOHADA.',
     },
   ],
   pricing: {
@@ -237,11 +247,11 @@ export const ciMarket: MarketConfig = {
         currencySymbol: 'FCFA',
         users: 'Jusqu\'à 3 utilisateurs',
         features: [
-          'Caisse (POS)',
-          'Inventaire de base',
-          'Facturation',
-          'Rapports essentiels',
-          'Support par email',
+          'Caisse (POS) & mode hors-ligne',
+          'Inventaire & codes-barres',
+          'Facturation & devis TVA 18 %',
+          'CRM Clients & QR inscription',
+          'Support en français',
         ],
         cta: 'Essai gratuit 7 jours',
         popular: false,
@@ -257,12 +267,11 @@ export const ciMarket: MarketConfig = {
         users: 'Jusqu\'à 10 utilisateurs',
         features: [
           'Tout Essentiel',
-          'Gestion des employés',
-          'Comptabilité complète',
-          'Rendez-vous & planning',
-          'Boutique en ligne',
-          'Support prioritaire (24h)',
-          'Orange Money & MTN MoMo (bêta)',
+          'WhatsApp Business Hub & SMS',
+          'Boutique en ligne & ZYVO Marketplace',
+          'RH, Pointage & Paie (ITS/CNPS)',
+          'Rendez-vous & File d\'attente',
+          'Trésorerie & Coffre Fiscal',
         ],
         cta: 'Essai gratuit 7 jours',
         popular: true,
@@ -278,10 +287,10 @@ export const ciMarket: MarketConfig = {
         users: 'Utilisateurs illimités',
         features: [
           'Tout Croissance',
-          'Multi-magasins',
-          'Logistique & achats',
-          'API & intégrations',
-          'Formation sur site',
+          'Multi-magasins & Logistique',
+          'Studio IA, Facebook Shopping & Dropshipping',
+          'Téléphonie Cloud & Visioconférence HD',
+          'API REST Multi-Sociétés & Webhooks',
           'Gestionnaire de compte dédié',
         ],
         cta: 'Contacter les ventes',
@@ -289,43 +298,43 @@ export const ciMarket: MarketConfig = {
       },
     ],
     footnote:
-      'Tarifs indicatifs en FCFA. Paiement par Orange Money, MTN MoMo, virement ou arrangement local. TVA applicable selon la réglementation en vigueur.',
+      'Tarifs indicatifs en FCFA. Paiement par Orange Money, MTN MoMo, Wave, virement ou arrangement local. TVA applicable selon la réglementation en vigueur.',
   },
   faqs: [
     {
       question: 'ZYVO est-il conforme au SYSCOHADA et à la DGI en Côte d\'Ivoire ?',
       answer:
-        'Oui. Le Côte d\'Ivoire est membre de l\'OHADA et applique le référentiel comptable SYSCOHADA. ZYVO génère des factures numérotées, suit la TVA à 18 % et exporte les journaux de ventes pour vos déclarations à la Direction Générale des Impôts et des Domaines (DGI). Consultez votre expert-comptable pour la conformité spécifique à votre secteur.',
+        'Oui. La Côte d\'Ivoire est membre de l\'OHADA et applique le référentiel comptable SYSCOHADA. ZYVO génère des factures numérotées avec NCC, suit la TVA à 18 % et exporte les journaux de ventes pour vos déclarations à la Direction Générale des Impôts (DGI). Consultez votre expert-comptable pour la conformité spécifique à votre secteur.',
     },
     {
       question: 'Quel est le meilleur logiciel de caisse pour une boutique à Abidjan ?',
       answer:
-        'ZYVO offre une caisse POS cloud adaptée aux boutiques du Cocody, Plateau, Yopougon, Marcory et en province : encaissement rapide, Orange Money, MTN MoMo, Moov Money, gestion stock et rapports en FCFA. Essai gratuit de 7 jours sans carte bancaire internationale.',
+        'ZYVO offre une caisse POS cloud adaptée aux boutiques de Cocody, Plateau, Yopougon, Marcory et en province : encaissement rapide, Orange Money, MTN MoMo, Moov Money, Wave, gestion stock et rapports en FCFA. Essai gratuit de 7 jours sans carte bancaire internationale.',
     },
     {
       question: 'ZYVO fonctionne-t-il avec une connexion internet lente ?',
       answer:
-        'Oui. ZYVO est optimisé pour les connexions 4G courantes en Côte d\'Ivoire. La caisse peut continuer à fonctionner en mode dégradé et synchronise les données dès que le réseau revient.',
+        'Oui. ZYVO est optimisé pour les connexions 4G courantes en Côte d\'Ivoire. La caisse continue de fonctionner en mode PWA hors-ligne et synchronise les données dès que le réseau revient.',
     },
     {
       question: 'Puis-je payer en FCFA ?',
       answer:
-        'Absolument. Tous nos plans sont facturés en FCFA (XOF). Nous acceptons Orange Money, MTN MoMo, le virement bancaire et d\'autres moyens de paiement locaux sur demande.',
+        'Absolument. Tous nos plans sont facturés en FCFA (XOF). Nous acceptons Orange Money, MTN MoMo, Wave, le virement bancaire et d\'autres moyens de paiement locaux sur demande.',
     },
     {
-      question: 'Orange Money, MTN MoMo et Moov Money sont-ils supportés ?',
+      question: 'Orange Money, MTN MoMo, Moov Money et Wave sont-ils supportés ?',
       answer:
-        'Le module paiements mobiles est en déploiement progressif en Côte d\'Ivoire. Vous pouvez déjà enregistrer manuellement les paiements Orange Money, MTN MoMo et Moov Money à la caisse. Contactez-nous pour rejoindre la bêta d\'intégration automatique.',
+        'Vous enregistrez et ventilez tous vos encaissements Orange Money, MTN MoMo, Moov Money et Wave directement à la caisse avec rapprochement complet par session caissier et en trésorerie.',
     },
     {
       question: 'ZYVO est-il conforme aux exigences de la DGI ?',
       answer:
-        'ZYVO génère des factures avec mentions légales (NCC, TVA 18 %), journaux de ventes et exports pour faciliter vos déclarations fiscales. Nous recommandons de consulter un expert-comptable agréé en Côte d\'Ivoire pour la conformité spécifique à votre secteur.',
+        'ZYVO génère des factures avec mentions légales (NCC, TVA 18 %), avoirs numérotés, journaux de ventes et exports Excel/CSV pour faciliter vos déclarations fiscales.',
     },
     {
       question: 'Puis-je gérer plusieurs boutiques à Abidjan ?',
       answer:
-        'Oui, à partir du plan Croissance. Vous centralisez le stock, les ventes et les rapports du Cocody, Plateau, Yopougon, Marcory ou d\'autres communes depuis un seul compte.',
+        'Oui, à partir du plan Croissance. Vous centralisez le stock, les ventes et les rapports de Cocody, Plateau, Yopougon, Marcory ou d\'autres communes depuis un seul compte.',
     },
     {
       question: 'Proposez-vous une formation en français ?',
@@ -335,7 +344,7 @@ export const ciMarket: MarketConfig = {
     {
       question: 'Quel matériel faut-il pour utiliser ZYVO ?',
       answer:
-        'Un smartphone Android, une tablette ou un ordinateur avec navigateur moderne suffit. Pour la caisse, nous recommandons une tablette ou un PC avec imprimante de tickets — disponibles chez nos partenaires locaux à Abidjan.',
+        'Un smartphone Android, une tablette ou un ordinateur avec navigateur moderne suffit. Pour la caisse, nous recommandons une tablette ou un PC avec imprimante thermique 80 mm.',
     },
     {
       question: 'Y a-t-il un essai gratuit ?',
@@ -345,11 +354,11 @@ export const ciMarket: MarketConfig = {
   ],
   pages: {
     home: {
-      title: 'ZYVO Côte d\'Ivoire — Logiciel de gestion pour PME à Abidjan',
+      title: 'ZYVO Côte d\'Ivoire — Logiciel de gestion ERP, POS & WhatsApp pour PME à Abidjan',
       description:
-        'Digitalisez votre boutique, restaurant, salon ou pharmacie en Côte d\'Ivoire. Caisse, stock, clients et comptabilité en français — Orange Money, MTN MoMo, FCFA, essai gratuit 7 jours.',
+        'Digitalisez votre boutique, restaurant, salon ou pharmacie en Côte d\'Ivoire. Caisse POS, WhatsApp Business, stock, RH et comptabilité en français — Orange Money, MTN MoMo, FCFA, essai gratuit 7 jours.',
       keywords:
-        'logiciel gestion entreprise Côte d\'Ivoire, POS Abidjan, caisse enregistreuse Côte d\'Ivoire, ERP PME Côte d\'Ivoire, Orange Money caisse, Orange Money caisse, logiciel boutique Abidjan',
+        'logiciel gestion entreprise Côte d\'Ivoire, POS Abidjan, caisse enregistreuse Côte d\'Ivoire, ERP PME Côte d\'Ivoire, WhatsApp Business CRM Abidjan, Orange Money MTN MoMo caisse, logiciel boutique Abidjan',
       path: '/ci',
     },
     features: {

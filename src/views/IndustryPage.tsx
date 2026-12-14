@@ -88,6 +88,7 @@ export default function IndustryPage({ slug }: Props) {
               <h2 className="text-2xl font-bold mb-4">Ready to transform your {industry.slug.replace('-', ' ')} business?</h2>
               <Link
                 href="/getting-started"
+                prefetch={false}
                 className="inline-flex items-center px-8 py-4 bg-white text-brand-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors"
               >
                 Start Free Trial

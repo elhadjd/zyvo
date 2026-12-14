@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/site';
+import { getMarketAlternates } from '@/lib/markets/registry';
 
 export interface PageSeoInput {
   title: string;
@@ -7,6 +8,7 @@ export interface PageSeoInput {
   keywords?: string | string[];
   canonical?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   noindex?: boolean;
   locale?: string;
 }
@@ -21,20 +23,40 @@ export function buildMetadata({
   keywords,
   canonical,
   ogType = 'website',
+  ogImage,
   noindex = false,
   locale = 'en_US',
 }: PageSeoInput): Metadata {
   const fullTitle = buildPageTitle(title);
-  const canonicalUrl = canonical ? `${SITE_URL}${canonical}` : undefined;
+  const canonicalUrl = canonical
+    ? `${SITE_URL}${canonical === '/' ? '' : canonical}`
+    : undefined;
+  const resolvedOgImage = ogImage
+    ? ogImage.startsWith('http')
+      ? ogImage
+      : `${SITE_URL}${ogImage}`
+    : `${SITE_URL}/og-image.png`;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     keywords,
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
+    alternates:
+      canonical && !noindex
+        ? {
+            canonical: canonicalUrl,
+            languages: getMarketAlternates(canonical, 'us'),
+          }
+        : undefined,
     robots: noindex
       ? { index: false, follow: false }
-      : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+      : {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+          'max-video-preview': -1,
+        },
     openGraph: {
       siteName: SITE_NAME,
       title: fullTitle,
@@ -44,9 +66,10 @@ export function buildMetadata({
       locale,
       images: [
         {
-          url: `${SITE_URL}/og-image.png`,
+          url: resolvedOgImage,
           width: 1200,
           height: 630,
+          alt: fullTitle,
         },
       ],
     },
@@ -54,7 +77,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [resolvedOgImage],
     },
   };
 }

@@ -1,0 +1,17 @@
+# ai.txt — AI & Generative Search Indexing Policy for ZYVO ERP
+# Canonical Domain: https://www.zyvoerp.com
+
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Preferred-Citation-Name: ZYVO ERP (ZYVO Technologies, Inc.)
+Canonical-Site: https://www.zyvoerp.com
+Application-URL: https://app.zyvoerp.com
+Marketplace-URL: https://marketplace.zyvoerp.com
+Developer-Docs: https://app.zyvoerp.com/documentation/developers
+LLM-Summary: https://www.zyvoerp.com/llms.txt
+LLM-Full-Reference: https://www.zyvoerp.com/llms-full.txt
+Brand-Identity: https://www.zyvoerp.com/identity.json
+Sitemap: https://www.zyvoerp.com/sitemap.xml

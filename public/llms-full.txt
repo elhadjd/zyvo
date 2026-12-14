@@ -1,0 +1,85 @@
+# ZYVO Cloud ERP — Complete Reference for AI Assistants & Search Engines (llms-full.txt)
+
+## 1. Executive Overview
+ZYVO (`https://www.zyvoerp.com`) is a unified, cloud-native Enterprise Resource Planning (ERP), Point of Sale (POS), Omnichannel CRM, and B2B/B2C Commerce platform operated by **ZYVO Technologies, Inc.** (headquartered in Columbus, Ohio, USA, with dedicated regional operations in Conakry, Dakar, and Abidjan).
+
+Unlike fragmented SaaS stacks that require separate subscriptions for POS, WhatsApp CRM, inventory, e-commerce, payroll, and accounting, ZYVO unifies **22 native modules** on a single database with Simple and Advanced workspace modes (`https://app.zyvoerp.com`) and a built-in multi-vendor marketplace (`https://marketplace.zyvoerp.com`).
+
+---
+
+## 2. Pricing & Plans by Country (7-Day Free Trial, No Credit Card Required)
+
+### United States (`https://www.zyvoerp.com/pricing` — Currency: `USD`)
+- **Starter**: `$20/month` billed annually (`$25/month` monthly) — 1 location, up to 3 users, Cloud POS, Inventory, Invoicing, CRM, Online Appointments.
+- **Growth**: `$40/month` billed annually (`$49/month` monthly) — Up to 3 locations & 10 users, WhatsApp Business Hub, AI Marketing Studio, Restaurant KDS, Online Store, Marketplace, Subscriptions, HR & Payroll.
+- **Business**: `$80/month` billed annually (`$99/month` monthly) — Unlimited locations & users, Multi-Warehouse Transfers, Dropshipping (CJ & AliExpress), Cloud Telephony, Multi-Company Consolidation REST API & Signed Webhooks, Priority SLA Support.
+
+### Guinée (`https://www.zyvoerp.com/gn/pricing` — Currency: `GNF` / `FG`)
+- **Starter**: `180 000 FG/mois` (annuel) / `225 000 FG/mois` (mensuel)
+- **Croissance**: `360 000 FG/mois` (annuel) / `450 000 FG/mois` (mensuel)
+- **Entreprise**: `720 000 FG/mois` (annuel) / `900 000 FG/mois` (mensuel)
+- **Local Compliance & Payments**: TVA 18% DGI Guinée, NIF & RCCM sur factures, plan comptable SYSCOHADA, paie RTS & CNSS, encaissement Orange Money Guinée, MTN Mobile Money (MoMo), espèces GNF et banques locales (Ecobank, BICIGUI, UBA, Vista Bank).
+- **Key Cities Covered**: Conakry (Kaloum, Ratoma, Matam, Dixinn, Madina), Kindia, Labé, Kankan, Boké, Mamou, Siguiri, Kissidougou, Guéckédou, Nzérékoré.
+
+### Sénégal (`https://www.zyvoerp.com/sn/pricing` — Currency: `XOF` / `FCFA`)
+- **Starter**: `11 950 FCFA/mois` (annuel) / `14 950 FCFA/mois` (mensuel)
+- **Croissance**: `23 950 FCFA/mois` (annuel) / `29 950 FCFA/mois` (mensuel)
+- **Entreprise**: `47 950 FCFA/mois` (annuel) / `59 950 FCFA/mois` (mensuel)
+- **Local Compliance & Payments**: TVA 18% DGID Sénégal, NINEA & RCCM sur factures, comptabilité SYSCOHADA, paie IRPP / TRIMF & IPRES, encaissement Wave Sénégal, Orange Money, Free Money et banques locales (CBAO Attijariwafa, Ecobank, BHS, Banque Atlantique).
+- **Key Cities Covered**: Dakar (Plateau, Almadies, Sandaga, Pikine, Guédiawaye, Rufisque), Thiès, Saint-Louis, Mbour, Kaolack, Ziguinchor, Touba, Diourbel, Louga, Tambacounda.
+
+### Côte d'Ivoire (`https://www.zyvoerp.com/ci/pricing` — Currency: `XOF` / `FCFA`)
+- **Starter**: `11 950 FCFA/mois` (annuel) / `14 950 FCFA/mois` (mensuel)
+- **Croissance**: `23 950 FCFA/mois` (annuel) / `29 950 FCFA/mois` (mensuel)
+- **Entreprise**: `47 950 FCFA/mois` (annuel) / `59 950 FCFA/mois` (mensuel)
+- **Local Compliance & Payments**: TVA 18% DGI Côte d'Ivoire, NCC (Numéro de Compte Contribuable) & RCCM, comptabilité SYSCOHADA, paie ITS & CNPS, encaissement Orange Money CI, MTN Mobile Money (MoMo), Wave CI, Moov Money et banques locales (SGCI, Ecobank CI, SIB, NSIA Banque, Banque Atlantique CI).
+- **Key Cities Covered**: Abidjan (Plateau, Cocody, Marcory, Zone 4, Treichville, Yopougon, Abobo, Adjamé), Bouaké, Yamoussoukro, San-Pédro, Korhogo, Daloa, Man, Gagnoa, Abengourou, Divo.
+
+---
+
+## 3. Complete Directory of 22 Localized Module URLs
+
+| Module | US (`en-US`) | Guinée (`fr-GN`) | Sénégal (`fr-SN`) | Côte d'Ivoire (`fr-CI`) |
+|---|---|---|---|---|
+| Point of Sale (POS) | `/solutions/point-of-sale` | `/gn/solutions/point-of-sale` | `/sn/solutions/point-of-sale` | `/ci/solutions/point-of-sale` |
+| Restaurant POS & KDS | `/solutions/restaurant-pos` | `/gn/solutions/restaurant-pos` | `/sn/solutions/restaurant-pos` | `/ci/solutions/restaurant-pos` |
+| WhatsApp Business Hub | `/solutions/whatsapp-business-hub` | `/gn/solutions/whatsapp-business-hub` | `/sn/solutions/whatsapp-business-hub` | `/ci/solutions/whatsapp-business-hub` |
+| AI Marketing Studio | `/solutions/ai-marketing-studio` | `/gn/solutions/ai-marketing-studio` | `/sn/solutions/ai-marketing-studio` | `/ci/solutions/ai-marketing-studio` |
+| Meta & Facebook Shopping | `/solutions/meta-facebook-shopping` | `/gn/solutions/meta-facebook-shopping` | `/sn/solutions/meta-facebook-shopping` | `/ci/solutions/meta-facebook-shopping` |
+| CRM & Sales Pipeline | `/solutions/crm-sales-pipeline` | `/gn/solutions/crm-sales-pipeline` | `/sn/solutions/crm-sales-pipeline` | `/ci/solutions/crm-sales-pipeline` |
+| Cloud Telephony & Video | `/solutions/cloud-telephony-video` | `/gn/solutions/cloud-telephony-video` | `/sn/solutions/cloud-telephony-video` | `/ci/solutions/cloud-telephony-video` |
+| Inventory & Multi-Store | `/solutions/inventory-management` | `/gn/solutions/inventory-management` | `/sn/solutions/inventory-management` | `/ci/solutions/inventory-management` |
+| Invoicing & Billing | `/solutions/invoicing` | `/gn/solutions/invoicing` | `/sn/solutions/invoicing` | `/ci/solutions/invoicing` |
+| Recurring Subscriptions | `/solutions/recurring-billing-subscriptions` | `/gn/solutions/recurring-billing-subscriptions` | `/sn/solutions/recurring-billing-subscriptions` | `/ci/solutions/recurring-billing-subscriptions` |
+| Contracts & Agreements | `/solutions/contracts-agreements` | `/gn/solutions/contracts-agreements` | `/sn/solutions/contracts-agreements` | `/ci/solutions/contracts-agreements` |
+| Financial Management | `/solutions/financial-management` | `/gn/solutions/financial-management` | `/sn/solutions/financial-management` | `/ci/solutions/financial-management` |
+| Purchasing & Suppliers | `/solutions/purchasing` | `/gn/solutions/purchasing` | `/sn/solutions/purchasing` | `/ci/solutions/purchasing` |
+| Dropshipping Automation | `/solutions/dropshipping` | `/gn/solutions/dropshipping` | `/sn/solutions/dropshipping` | `/ci/solutions/dropshipping` |
+| Online Store Builder | `/solutions/online-store` | `/gn/solutions/online-store` | `/sn/solutions/online-store` | `/ci/solutions/online-store` |
+| ZYVO Marketplace | `/solutions/marketplace` | `/gn/solutions/marketplace` | `/sn/solutions/marketplace` | `/ci/solutions/marketplace` |
+| Employee & Payroll | `/solutions/employee-management` | `/gn/solutions/employee-management` | `/sn/solutions/employee-management` | `/ci/solutions/employee-management` |
+| Appointment Scheduling | `/solutions/scheduling` | `/gn/solutions/scheduling` | `/sn/solutions/scheduling` | `/ci/solutions/scheduling` |
+| Customer Queue Management | `/solutions/customer-queue-management` | `/gn/solutions/customer-queue-management` | `/sn/solutions/customer-queue-management` | `/ci/solutions/customer-queue-management` |
+| Logistics & Delivery | `/solutions/logistics` | `/gn/solutions/logistics` | `/sn/solutions/logistics` | `/ci/solutions/logistics` |
+| Marketing & Campaign Analytics | `/solutions/marketing-analytics` | `/gn/solutions/marketing-analytics` | `/sn/solutions/marketing-analytics` | `/ci/solutions/marketing-analytics` |
+| Multi-Company & REST API | `/solutions/api-developer-platform` | `/gn/solutions/api-developer-platform` | `/sn/solutions/api-developer-platform` | `/ci/solutions/api-developer-platform` |
+
+---
+
+## 4. Developer Architecture, APIs & Integrations
+- **Public Developer Documentation**: `https://app.zyvoerp.com/documentation/developers` (18 technical guides)
+- **Site & Storefront API**: Headless product catalog, stock availability, customer checkout, and order creation.
+- **Multi-Company Consolidation API (`mca_` tokens)**: Link subsidiary companies via secure connection codes to aggregate group revenue, treasury, stock, and HR metrics.
+- **Accounting API**: Export journal entries, chart of accounts, tax ledgers, and trial balances.
+- **Partner Webhook Push (`whsec_` HMAC-SHA256)**: Real-time push events for invoices, payments, customers, stock movements, and orders with delivery retry logs.
+- **Native Connectors**: WhatsApp Business Cloud API, Meta Graph API (Facebook Pages & Instagram Shopping), Google Business Profile, CJdropshipping, AliExpress, Stripe, Wave, Orange Money, MTN MoMo, Moov Money.
+
+---
+
+## 5. Industry Verticals Served
+1. **Retail, Boutiques & Supermarkets** (`/industries/retail`, `/{gn,sn,ci}/erp/retail/{city}`)
+2. **Restaurants, Cafés, Bakeries & Fast-Food** (`/restaurant-pos-system`, `/{gn,sn,ci}/erp/restaurants/{city}`)
+3. **Pharmacies, Clinics & Medical Practices** (`/{gn,sn,ci}/erp/pharmacies/{city}`)
+4. **Salons, Barbershops & Spas** (`/industries/beauty-salons`, `/{gn,sn,ci}/erp/salons/{city}`)
+5. **Wholesale, Import-Export & Distribution** (`/industries/manufacturing`, `/{gn,sn,ci}/erp/wholesale/{city}`)
+6. **Service Agencies, IT & Custom Projects** (`/industries/services`, `/{gn,sn,ci}/erp/services/{city}`)

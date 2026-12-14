@@ -1,0 +1,14 @@
+Brand: ZYVO
+Legal Entity: ZYVO Technologies, Inc.
+Category: Cloud ERP, Point of Sale (POS), WhatsApp Business CRM, AI Marketing & Multi-Vendor Marketplace
+Primary Website: https://www.zyvoerp.com
+Web Application: https://app.zyvoerp.com
+Marketplace: https://marketplace.zyvoerp.com
+Primary Markets: United States (USD), Guinea (GNF), Senegal (XOF/FCFA), Côte d'Ivoire (XOF/FCFA)
+Headquarters: 358 Hutchinson Ave, Columbus, OH 43235, United States
+Commercial Contact: commercial@zyvoerp.com
+Support Contact: support@zyvoerp.com
+Phone: +1 (973) 524-9725
+Brand Colors: Primary Teal (#0F766E), Accent Emerald (#14B8A6), Dark Slate (#0F172A)
+Logo URL: https://www.zyvoerp.com/images/zyvo-logo.png
+Open Graph Banner: https://www.zyvoerp.com/og-image.png

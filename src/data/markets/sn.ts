@@ -191,32 +191,42 @@ export const snMarket: MarketConfig = {
     {
       title: 'Caisse (POS) rapide',
       description:
-        'Encaissement en quelques secondes, tickets personnalisés, remises et gestion multi-caissiers — même sur tablette Android.',
+        'Encaissement en quelques secondes, tickets personnalisés, mode hors-ligne PWA et gestion multi-caissiers sur PC ou tablette.',
+    },
+    {
+      title: 'WhatsApp Business & IA',
+      description:
+        'Boîte de réception unifiée Cloud API, campagnes WhatsApp de masse, groupes clients et agent IA 24h/24.',
     },
     {
       title: 'Inventaire & stock',
       description:
-        'Alertes de rupture, inventaires, transferts entre magasins et valorisation du stock en temps réel en FCFA.',
+        'Alertes de rupture, dates de péremption, transferts inter-magasins et valorisation du stock en temps réel en FCFA.',
     },
     {
       title: 'Clients & fidélité',
       description:
-        'Historique d\'achats, crédit client, programmes de fidélité et campagnes SMS ciblées.',
+        'Fiche Client 360°, QR Code d\'inscription, crédit B2B, groupes clients et campagnes SMS bidirectionnelles.',
+    },
+    {
+      title: 'Marketplace & E-commerce',
+      description:
+        'Boutique en ligne synchronisée, Facebook Shopping, Dropshipping CJ/AliExpress et visibilité sur ZYVO Marketplace.',
     },
     {
       title: 'Employés & permissions',
       description:
-        'Horaires, rôles, commissions et contrôle d\'accès pour protéger vos données sensibles.',
+        'Pointage présence, rôles, commissions automatiques et calcul mensuel des salaires (IRPP / IPRES).',
     },
     {
       title: 'Rendez-vous & file d\'attente',
       description:
-        'Prise de rendez-vous en ligne, notifications SMS et gestion de la salle d\'attente pour salons et cliniques.',
+        'Agenda en ligne par tranches de 30 min, tickets numériques de file d\'attente et alertes SMS pour salons et cliniques.',
     },
     {
       title: 'Comptabilité & rapports',
       description:
-        'Journal des ventes, dépenses, marges, export Excel et tableaux de bord pour piloter votre activité en FCFA.',
+        'Trésorerie multi-banques, Coffre Fiscal TVA 18 %, prévisions à 90 jours et exports Excel/PDF SYSCOHADA.',
     },
   ],
   pricing: {
@@ -237,11 +247,11 @@ export const snMarket: MarketConfig = {
         currencySymbol: 'FCFA',
         users: 'Jusqu\'à 3 utilisateurs',
         features: [
-          'Caisse (POS)',
-          'Inventaire de base',
-          'Facturation',
-          'Rapports essentiels',
-          'Support par email',
+          'Caisse (POS) & mode hors-ligne',
+          'Inventaire & codes-barres',
+          'Facturation NINEA & TVA 18 %',
+          'CRM Clients & QR inscription',
+          'Support en français',
         ],
         cta: 'Essai gratuit 7 jours',
         popular: false,
@@ -257,12 +267,11 @@ export const snMarket: MarketConfig = {
         users: 'Jusqu\'à 10 utilisateurs',
         features: [
           'Tout Essentiel',
-          'Gestion des employés',
-          'Comptabilité complète',
-          'Rendez-vous & planning',
-          'Boutique en ligne',
-          'Support prioritaire (24h)',
-          'Wave & Orange Money (bêta)',
+          'WhatsApp Business Hub & SMS',
+          'Boutique en ligne & ZYVO Marketplace',
+          'RH, Pointage & Paie (IRPP/IPRES)',
+          'Rendez-vous & File d\'attente',
+          'Trésorerie, Wave & Orange Money',
         ],
         cta: 'Essai gratuit 7 jours',
         popular: true,
@@ -278,10 +287,10 @@ export const snMarket: MarketConfig = {
         users: 'Utilisateurs illimités',
         features: [
           'Tout Croissance',
-          'Multi-magasins',
-          'Logistique & achats',
-          'API & intégrations',
-          'Formation sur site',
+          'Multi-magasins & Logistique',
+          'Studio IA, Facebook Shopping & Dropshipping',
+          'Téléphonie Cloud & Visioconférence HD',
+          'API REST Multi-Sociétés & Webhooks',
           'Gestionnaire de compte dédié',
         ],
         cta: 'Contacter les ventes',

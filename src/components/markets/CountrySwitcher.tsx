@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Globe } from 'lucide-react';
-import { getMarket, getRoutableMarkets } from '@/lib/markets/registry';
+import { getMarket, getRoutableMarkets, resolveCountrySwitchHref } from '@/lib/markets/registry';
+import type { MarketCode } from '@/lib/markets/types';
 import { stripMarketPrefix } from '@/lib/markets/routing';
 
 export default function CountrySwitcher() {
@@ -24,15 +25,8 @@ export default function CountrySwitcher() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
-  const buildHref = (marketCode: string, prefix: string | null) => {
-    if (marketCode === 'us') {
-      return path === '/' ? '/' : path;
-    }
-    if (path === '/') {
-      return prefix ?? '/';
-    }
-    return `${prefix}${path}`;
-  };
+  const buildHref = (marketCode: string) =>
+    resolveCountrySwitchHref(currentMarket, marketCode as MarketCode, path);
 
   return (
     <div className="relative" ref={ref}>
@@ -59,7 +53,7 @@ export default function CountrySwitcher() {
         >
           {markets.map((market) => {
             const isActive = market.code === currentMarket;
-            const href = buildHref(market.code, market.routePrefix);
+            const href = buildHref(market.code);
             const isDisabled = market.comingSoon;
 
             if (isDisabled) {

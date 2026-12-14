@@ -33,6 +33,7 @@ export default function IndustryLandingTemplate({ landing }: Props) {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/getting-started"
+              prefetch={false}
                   className="inline-flex items-center justify-center px-6 py-3.5 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-primary-hover transition-colors min-h-[48px]"
                 >
                   Start Free Trial
@@ -107,6 +108,7 @@ export default function IndustryLandingTemplate({ landing }: Props) {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/getting-started"
+              prefetch={false}
               className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-brand-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors min-h-[48px]"
             >
               Start Free Trial

@@ -8,7 +8,10 @@ import {
   Contact,
   CreditCard,
   BarChart3,
-  Smartphone,
+  MessageCircle,
+  Sparkles,
+  Store,
+  Code2,
 } from 'lucide-react';
 import { getProductModuleImage } from './module-images';
 
@@ -19,6 +22,7 @@ export interface ProductModule {
   icon: LucideIcon;
   image?: string;
   imageAlt: string;
+  href?: string;
 }
 
 function withImage(id: string, base: Omit<ProductModule, 'image'>): ProductModule {
@@ -33,92 +37,125 @@ function withImage(id: string, base: Omit<ProductModule, 'image'>): ProductModul
 export const productModules: ProductModule[] = [
   withImage('pos', {
     id: 'pos',
-    title: 'Point of Sale (POS)',
-    description: 'Fast checkout, payments, receipts, and customer lookup at the counter or on mobile.',
+    title: 'Cloud Point of Sale (POS)',
+    description: 'Barcode checkout, split tenders, shift cash reconciliation, and offline resilience at the counter or tablet.',
     icon: ShoppingCart,
-    imageAlt: 'ZYVO point of sale checkout screen',
-  }),
-  withImage('inventory', {
-    id: 'inventory',
-    title: 'Inventory Management',
-    description: 'Track stock levels, set reorder alerts, and manage products across locations.',
-    icon: Package,
-    imageAlt: 'ZYVO inventory management dashboard',
-  }),
-  withImage('employees', {
-    id: 'employees',
-    title: 'Employee Management',
-    description: 'Schedules, time tracking, roles, and team communication in one place.',
-    icon: Users,
-    imageAlt: 'ZYVO employee scheduling interface',
-  }),
-  withImage('queues', {
-    id: 'queues',
-    title: 'Appointments & Queues',
-    description: 'Walk-in queues, appointments, and SMS updates so customers always know their status.',
-    icon: ListOrdered,
-    imageAlt: 'ZYVO appointment and queue management',
+    imageAlt: 'ZYVO Cloud POS terminal checkout screen',
+    href: '/solutions/point-of-sale',
   }),
   withImage('restaurant', {
     id: 'restaurant',
-    title: 'Restaurant Table Management',
-    description: 'Table layout, order flow, and kitchen coordination for dine-in service.',
+    title: 'Restaurant POS & Kitchen Display (KDS)',
+    description: 'Interactive dining floor plans, takeaway counters, menu modifiers, and real-time Kitchen Display tickets.',
     icon: UtensilsCrossed,
-    imageAlt: 'ZYVO restaurant table management view',
+    imageAlt: 'ZYVO restaurant table management and KDS view',
+    href: '/solutions/restaurant-pos',
   }),
-  withImage('crm', {
-    id: 'crm',
-    title: 'Customer CRM',
-    description: 'Customer profiles, purchase history, notes, and follow-up in a simple CRM.',
-    icon: Contact,
-    imageAlt: 'ZYVO customer relationship management',
+  withImage('whatsapp', {
+    id: 'whatsapp',
+    title: 'WhatsApp Business Hub',
+    description: 'Shared multi-agent WhatsApp inbox, group & broadcast campaigns, automated order alerts, and ROI reports.',
+    icon: MessageCircle,
+    imageAlt: 'ZYVO WhatsApp Business multi-agent inbox and campaigns',
+    href: '/solutions/whatsapp-business-hub',
+  }),
+  withImage('ai', {
+    id: 'ai',
+    title: 'AI Marketing Studio',
+    description: '24/7 DeepSeek WhatsApp AI agents, ZYVO AI voice/chat assistant, Google Business Profile, Email, and Two-Way SMS.',
+    icon: Sparkles,
+    imageAlt: 'ZYVO AI Marketing Studio and DeepSeek automation',
+    href: '/solutions/ai-marketing-studio',
+  }),
+  withImage('inventory', {
+    id: 'inventory',
+    title: 'Multi-Store Inventory & Dropshipping',
+    description: 'Real-time stock across warehouses, inter-branch transfers, variants, and CJdropshipping / AliExpress imports.',
+    icon: Package,
+    imageAlt: 'ZYVO multi-store inventory management dashboard',
+    href: '/solutions/inventory-management',
+  }),
+  withImage('marketplace', {
+    id: 'marketplace',
+    title: 'Online Store & ZYVO Marketplace',
+    description: 'Launch a branded e-commerce storefront and publish your catalog directly to marketplace.zyvoerp.com.',
+    icon: Store,
+    imageAlt: 'ZYVO multi-vendor marketplace and online store builder',
+    href: '/solutions/marketplace',
   }),
   withImage('finance', {
     id: 'finance',
-    title: 'Financial Dashboard',
-    description: 'Revenue, expenses, invoices, and cash flow visibility without spreadsheet chaos.',
+    title: 'Invoicing, Subscriptions & Treasury',
+    description: 'Quotes, tax-compliant invoices, recurring subscriptions, client contracts, bank accounts, and cash flow analytics.',
     icon: CreditCard,
-    imageAlt: 'ZYVO financial dashboard overview',
+    imageAlt: 'ZYVO financial management and invoicing dashboard',
+    href: '/solutions/financial-management',
+  }),
+  withImage('employees', {
+    id: 'employees',
+    title: 'HR, Attendance & Payroll',
+    description: 'Employee records, shift & attendance tracking, sales commissions, and automated local payroll runs.',
+    icon: Users,
+    imageAlt: 'ZYVO HR and payroll management interface',
+    href: '/solutions/employee-management',
+  }),
+  withImage('queues', {
+    id: 'queues',
+    title: 'Appointments & Walk-In Queues',
+    description: 'Online appointment calendars, digital walk-in tickets, TV waiting-room displays, and automated SMS alerts.',
+    icon: ListOrdered,
+    imageAlt: 'ZYVO appointment booking and walk-in queue management',
+    href: '/solutions/customer-queue-management',
+  }),
+  withImage('crm', {
+    id: 'crm',
+    title: 'CRM & Cloud Telephony',
+    description: '360° customer profiles, VIP segmentation, browser VoIP call center, and integrated team video meetings.',
+    icon: Contact,
+    imageAlt: 'ZYVO customer CRM and cloud telephony',
+    href: '/solutions/crm-sales-pipeline',
   }),
   withImage('reports', {
     id: 'reports',
-    title: 'Reports & Analytics',
-    description: 'Sales, inventory, and team performance reports you can act on quickly.',
+    title: 'Marketing & Revenue Analytics',
+    description: 'Live revenue, gross margin, stock valuation, cashier performance, and campaign attribution reports.',
     icon: BarChart3,
-    imageAlt: 'ZYVO reports and analytics charts',
+    imageAlt: 'ZYVO business intelligence reports and analytics',
+    href: '/solutions/marketing-analytics',
   }),
-  withImage('mobile', {
-    id: 'mobile',
-    title: 'Mobile Access',
-    description: 'Run key workflows from any phone or tablet—perfect for floor and field teams.',
-    icon: Smartphone,
-    imageAlt: 'ZYVO mobile app on smartphone',
+  withImage('api', {
+    id: 'api',
+    title: 'Multi-Company & REST API',
+    description: 'Consolidate subsidiary companies and integrate custom portals via 18 documented REST APIs and signed webhooks.',
+    icon: Code2,
+    imageAlt: 'ZYVO developer REST API and multi-company consolidation hub',
+    href: '/solutions/api-developer-platform',
   }),
 ];
 
 export const trustCards = [
   {
-    title: 'Easy to use',
-    description: 'Designed for busy owners and staff—not IT departments. Get productive from day one.',
+    title: 'Simple & Advanced Modes',
+    description: 'Start with a clean, streamlined interface for front-line staff and unlock all 22 ERP modules whenever you need them.',
   },
   {
-    title: 'Fast onboarding',
-    description: 'Set up your business in minutes with guided setup and import tools for your existing data.',
+    title: 'Fast Onboarding & CSV Import',
+    description: 'Import existing products, barcodes, suppliers, and customers in minutes with guided setup.',
   },
   {
-    title: 'Cloud-based',
-    description: 'Access your business from anywhere. No servers to maintain or software to install.',
+    title: 'Cloud + Offline POS',
+    description: 'Access your business from anywhere while keeping checkout running smoothly even during internet drops.',
   },
   {
-    title: 'Multi-location support',
-    description: 'Manage one store or many locations with centralized reporting and local control.',
+    title: 'Multi-Location & Group Ready',
+    description: 'Manage one shop, 20 branches, or multiple legal entities with consolidated group reporting.',
   },
   {
-    title: 'Mobile friendly',
-    description: 'Full functionality on phones and tablets for teams that work on the floor.',
+    title: 'Omnichannel Growth Built In',
+    description: 'Sell in-store, on your Online Store, on ZYVO Marketplace, on Facebook Shopping, and inside WhatsApp.',
   },
   {
-    title: 'Dedicated support',
-    description: 'Real people ready to help when you have questions—not endless ticket queues.',
+    title: 'Open REST API & Webhooks',
+    description: '18 public developer guides covering Site API, Accounting API, Multi-Company sync, and HMAC webhooks.',
   },
 ];

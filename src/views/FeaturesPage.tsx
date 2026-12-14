@@ -20,6 +20,7 @@ export default function FeaturesPage() {
           </p>
           <Link
             href="/getting-started"
+            prefetch={false}
             className="inline-flex items-center px-8 py-4 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-primary-hover transition-colors"
           >
             Start Free Trial

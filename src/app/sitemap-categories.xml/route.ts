@@ -1,23 +1,53 @@
 import { NextResponse } from 'next/server';
 import { SITE_URL } from '@/data/site';
 import { buildSitemapXml } from '@/lib/ai/seo-engine';
-import { COUNTRY_AI_CONFIGS } from '@/lib/ai/countries/config';
+import { solutions } from '@/data/solutions';
+import { industries } from '@/data/industries';
+import { MARKET_SOLUTION_SLUGS } from '@/data/markets/market-modules';
+import { getMarket } from '@/lib/markets/registry';
+import type { MarketCode } from '@/lib/markets/types';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const timestamp = new Date().toISOString();
-  const categories = ['Fiscalité', 'Affaires', 'Entrepreneuriat', 'Technologie', 'Marketing', 'Gestion'];
+  const usCategoryPaths = [
+    '/solutions',
+    '/industries',
+    '/features',
+    '/integrations',
+    '/tools',
+    '/partnerships',
+    '/development-services',
+    '/blog',
+    '/help-center',
+    ...solutions.map((s) => `/solutions/${s.slug}`),
+    ...industries.map((i) => `/industries/${i.slug}`),
+  ];
 
-  const urls = COUNTRY_AI_CONFIGS.flatMap((config) =>
-    categories.map((cat) => ({
-      url: `${SITE_URL}/${config.countryCode}/blog?category=${encodeURIComponent(cat)}`,
-      lastmod: timestamp,
-      changefreq: 'weekly',
-      priority: 0.7,
-    }))
-  );
+  const activeMarkets: MarketCode[] = ['gn', 'sn', 'ci'];
+  const marketCategoryPaths = activeMarkets.flatMap((code) => {
+    const market = getMarket(code);
+    return [
+      `/${code}/solutions`,
+      `/${code}/industries`,
+      `/${code}/features`,
+      `/${code}/outils`,
+      `/${code}/partnerships`,
+      `/${code}/services`,
+      `/${code}/blog`,
+      ...MARKET_SOLUTION_SLUGS.map((slug) => `/${code}/solutions/${slug}`),
+      ...market.industries.map((ind) => `/${code}/industries/${ind.id}`),
+    ];
+  });
+
+  const urls = [...usCategoryPaths, ...marketCategoryPaths].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastmod: timestamp,
+    changefreq: 'weekly',
+    priority: path.includes('/solutions/') ? 0.9 : 0.85,
+  }));
 
   const xml = buildSitemapXml(urls);
   return new NextResponse(xml, {

@@ -1,0 +1,29 @@
+{
+  "name": "ZYVO Cloud ERP",
+  "short_name": "ZYVO ERP",
+  "description": "All-in-one cloud ERP, Point of Sale, WhatsApp Business CRM, AI Marketing, Inventory, Invoicing & Marketplace for growing businesses.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

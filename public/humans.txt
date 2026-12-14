@@ -1,0 +1,12 @@
+/* TEAM */
+Company: ZYVO Technologies, Inc.
+Product: ZYVO Cloud ERP & Marketplace
+Location: Columbus, OH (USA) | Conakry (Guinée) | Dakar (Sénégal) | Abidjan (Côte d'Ivoire)
+Contact: support@zyvoerp.com
+Website: https://www.zyvoerp.com
+
+/* SITE */
+Standards: HTML5, Next.js App Router, React 19, TypeScript, Schema.org JSON-LD, OpenGraph, hreflang (en-US, fr-GN, fr-SN, fr-CI)
+Application: https://app.zyvoerp.com
+Marketplace: https://marketplace.zyvoerp.com
+Developer Docs: https://app.zyvoerp.com/documentation/developers

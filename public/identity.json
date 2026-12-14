@@ -1,0 +1,56 @@
+{
+  "name": "ZYVO",
+  "legalName": "ZYVO Technologies, Inc.",
+  "tagline": "Cloud ERP, POS, WhatsApp CRM & AI Marketing Platform",
+  "url": "https://www.zyvoerp.com",
+  "appUrl": "https://app.zyvoerp.com",
+  "marketplaceUrl": "https://marketplace.zyvoerp.com",
+  "docsUrl": "https://app.zyvoerp.com/documentation",
+  "developerDocsUrl": "https://app.zyvoerp.com/documentation/developers",
+  "logo": "https://www.zyvoerp.com/images/zyvo-logo.png",
+  "ogImage": "https://www.zyvoerp.com/og-image.png",
+  "founded": 2020,
+  "headquarters": {
+    "street": "358 Hutchinson Ave",
+    "city": "Columbus",
+    "region": "OH",
+    "postalCode": "43235",
+    "country": "US"
+  },
+  "contact": {
+    "commercial": "commercial@zyvoerp.com",
+    "support": "support@zyvoerp.com",
+    "phone": "+1-973-524-9725"
+  },
+  "markets": [
+    {
+      "code": "us",
+      "country": "United States",
+      "hreflang": "en-US",
+      "currency": "USD",
+      "url": "https://www.zyvoerp.com"
+    },
+    {
+      "code": "gn",
+      "country": "Guinée",
+      "hreflang": "fr-GN",
+      "currency": "GNF",
+      "url": "https://www.zyvoerp.com/gn"
+    },
+    {
+      "code": "sn",
+      "country": "Sénégal",
+      "hreflang": "fr-SN",
+      "currency": "XOF",
+      "url": "https://www.zyvoerp.com/sn"
+    },
+    {
+      "code": "ci",
+      "country": "Côte d'Ivoire",
+      "hreflang": "fr-CI",
+      "currency": "XOF",
+      "url": "https://www.zyvoerp.com/ci"
+    }
+  ],
+  "moduleCount": 22
+}

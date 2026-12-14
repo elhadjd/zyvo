@@ -11,72 +11,72 @@ const maintenanceService = usDevServices.find((s) => s.slug === 'website-mainten
 
 export const staticPageMetadata = {
   home: buildMetadata({
-    title: `${SITE_NAME} — Run Your Entire Business From One Platform`,
+    title: `${SITE_NAME} — Cloud ERP, POS, WhatsApp CRM & AI Marketing Platform`,
     description: SITE_DESCRIPTION,
     keywords: SITE_KEYWORDS,
     canonical: '/',
   }),
   features: buildMetadata({
-    title: 'Features — All-in-One Business Management Platform',
+    title: 'Features — 22 Integrated Cloud ERP, POS & Omnichannel Modules',
     description:
-      'Explore ZYVO features: POS, inventory, employee management, scheduling, customer queue SMS, financial tools, and analytics for US businesses.',
-    keywords: 'ZYVO features, business management features, POS inventory scheduling',
+      'Explore all 22 ZYVO ERP capabilities: Cloud POS, Restaurant KDS, WhatsApp Business Hub, AI Marketing Studio, Meta Commerce, Multi-Store Inventory, Invoicing, Recurring Subscriptions, Payroll, Marketplace, and REST API.',
+    keywords: 'ZYVO features, cloud ERP modules, POS inventory WhatsApp CRM, restaurant KDS software, AI marketing ERP',
     canonical: '/features',
   }),
   pricing: buildMetadata({
-    title: 'Pricing — Transparent Plans for Every Business',
+    title: 'Pricing — Transparent Cloud ERP Plans Starting at $20/Month',
     description:
-      'ZYVO pricing starts at $20/month with a 7-day free trial. Compare Starter, Growth, and Business plans for US small businesses.',
-    keywords: 'ZYVO pricing, business software cost, POS pricing USA',
+      'ZYVO ERP pricing starts at $20/month (billed annually) with a 7-day free trial and no credit card required. Compare Starter, Growth, and Business plans for US companies.',
+    keywords: 'ZYVO pricing, cloud ERP cost, POS pricing USA, affordable small business ERP',
     canonical: '/pricing',
   }),
   about: buildMetadata({
-    title: 'About ZYVO — Helping US Businesses Grow',
+    title: 'About ZYVO — Cloud ERP & Omnichannel Commerce Platform',
     description:
-      'Learn about ZYVO Technologies, Inc. — cloud business management software built for growing US small and medium businesses.',
-    keywords: 'about ZYVO, ZYVO company, business software USA',
+      'Learn about ZYVO Technologies, Inc. — cloud ERP, Point of Sale, WhatsApp CRM, and commerce software powering growing businesses in the US and West Africa.',
+    keywords: 'about ZYVO, ZYVO Technologies Inc, cloud ERP company Columbus Ohio',
     canonical: '/about',
   }),
   contact: buildMetadata({
-    title: 'Get a Free Quote — Websites, Custom Software & ZYVO ERP',
+    title: 'Get a Free Quote — ZYVO Cloud ERP, Custom Software & Websites',
     description:
-      `Request a free project quote from ZYVO. Custom websites from ${websiteService ? formatDevPrice('us', websiteService.priceFrom) : '$839'}, business systems from ${softwareService ? formatDevPrice('us', softwareService.priceFrom) : '$5,530'}, maintenance from ${maintenanceService ? formatDevPrice('us', maintenanceService.priceFrom) : '$55'}/mo, and ZYVO ERP from $20/mo.`,
-    keywords: 'ZYVO contact, free website quote, custom software quote, affordable web development USA',
+      `Contact ZYVO Technologies for ERP onboarding, multi-store rollouts, or custom software. Websites from ${websiteService ? formatDevPrice('us', websiteService.priceFrom) : '$839'}, custom systems from ${softwareService ? formatDevPrice('us', softwareService.priceFrom) : '$5,530'}, maintenance from ${maintenanceService ? formatDevPrice('us', maintenanceService.priceFrom) : '$55'}/mo, and ZYVO ERP from $20/mo.`,
+    keywords: 'ZYVO contact, ERP consultation, free website quote, custom software quote USA',
     canonical: '/contact',
   }),
   security: buildMetadata({
-    title: 'Security — How ZYVO Protects Your Business Data',
+    title: 'Security — Enterprise Encryption, RBAC & Multi-Company Data Isolation',
     description:
-      'Learn about ZYVO security practices: encryption, role-based access, backups, and practical data protection for US businesses.',
-    keywords: 'ZYVO security, business software security, data protection',
+      'Learn how ZYVO protects your business data: TLS encryption, role-based access control, automated backups, HMAC webhook verification, and audit trails.',
+    keywords: 'ZYVO security, cloud ERP security, RBAC business software, data protection',
     canonical: '/security',
   }),
   demo: buildMetadata({
-    title: 'Book a Free Demo — See ZYVO in Action',
+    title: 'Book a Free Live Demo — See All 22 ZYVO ERP Modules in Action',
     description:
-      'Schedule a free demo of ZYVO business management software. See how POS, inventory, appointments, and more work for your business.',
-    keywords: 'ZYVO demo, business software demo, book demo POS inventory',
+      'Schedule a personalized live demo of ZYVO ERP. Watch Cloud POS, Restaurant KDS, WhatsApp Business Hub, AI Marketing, Inventory, and Invoicing in real time.',
+    keywords: 'ZYVO demo, cloud ERP live demo, book POS WhatsApp CRM demo',
     canonical: '/demo',
   }),
   faq: buildMetadata({
-    title: 'FAQ — Frequently Asked Questions About ZYVO',
+    title: 'FAQ — Frequently Asked Questions About ZYVO Cloud ERP',
     description:
-      'Answers to common questions about ZYVO pricing, features, trials, support, and business management software for US companies.',
-    keywords: 'ZYVO FAQ, business software questions, ZYVO support',
+      'Answers to common questions about ZYVO ERP pricing, 22 modules, WhatsApp Business integration, offline POS, migrations, API access, and support.',
+    keywords: 'ZYVO FAQ, cloud ERP questions, ZYVO support, POS migration FAQ',
     canonical: '/faq',
   }),
   solutions: buildMetadata({
-    title: 'Business Solutions — POS, Inventory, HR, Finance & More',
+    title: '22 Business Solutions — POS, WhatsApp CRM, AI Marketing, Inventory & ERP',
     description:
-      'Explore 10+ integrated business solutions: POS, inventory management, HR, logistics, e-commerce, invoicing, and financial management for US companies.',
-    keywords: 'business solutions software, integrated business platform',
+      'Explore all 22 integrated ZYVO ERP modules: Point of Sale, Restaurant KDS, WhatsApp Business Hub, AI Marketing Studio, Meta Commerce, CRM, Cloud Telephony, Inventory, Invoicing, Subscriptions, Contracts, Finance, Purchasing, Dropshipping, Online Store, Marketplace, HR & Payroll, Appointments, Queue Control, Logistics, and REST API.',
+    keywords: 'business solutions software, cloud ERP modules, WhatsApp Business CRM, POS and inventory platform, dropshipping ERP, multi-company REST API',
     canonical: '/solutions',
   }),
   industries: buildMetadata({
-    title: 'Industries — Business Software for Every Sector',
+    title: 'Industries — Cloud ERP for Retail, Restaurants, Salons & Wholesale',
     description:
-      'ZYVO serves retail, manufacturing, beauty salons, professional services, and e-commerce businesses across the United States.',
-    keywords: 'industry business software, retail salon restaurant software',
+      'ZYVO powers retail stores, restaurants & cafés, beauty salons, clinics, e-commerce sellers, and wholesale distributors across the United States.',
+    keywords: 'industry ERP software, retail POS software, restaurant KDS software, salon booking POS, wholesale inventory ERP',
     canonical: '/industries',
   }),
   developmentServices: buildMetadata({
@@ -86,59 +86,60 @@ export const staticPageMetadata = {
     canonical: '/development-services',
   }),
   blog: buildMetadata({
-    title: 'Blog — Business Management Tips & Guides',
+    title: 'ZYVO Business Blog — ERP, Cloud POS, WhatsApp CRM & Growth Guides',
     description:
-      'Expert guides on business management software, inventory, ERP selection, and growing your US small business with ZYVO.',
-    keywords: 'business management blog, ERP guide, small business tips',
+      'Actionable B2B guides on Cloud POS, WhatsApp Business CRM, AI marketing automation, multi-warehouse inventory, recurring billing, and scaling operations with ZYVO ERP.',
+    keywords: 'cloud ERP blog, POS system guide, WhatsApp Business CRM strategy, inventory management guide, small business automation',
     canonical: '/blog',
   }),
   integrations: buildMetadata({
-    title: 'Integrations — Facebook, Instagram, WhatsApp & Delivery',
+    title: 'Integrations & REST API — WhatsApp, Meta Shopping, Dropshipping & Webhooks',
     description:
-      'Connect ZYVO with Meta platforms and delivery services. Manage social messaging and food delivery integrations from one platform.',
-    keywords: 'ZYVO integrations, WhatsApp business, restaurant delivery integration',
+      'Connect ZYVO ERP with WhatsApp Business Cloud API, Facebook & Instagram Shopping, Google Business Profile, CJdropshipping, AliExpress, Stripe, ZYVO Marketplace, and 18+ REST API endpoints.',
+    keywords: 'ZYVO integrations, WhatsApp Cloud API ERP, Facebook Shopping catalog sync, CJdropshipping AliExpress ERP, Multi-Company REST API webhooks',
     canonical: '/integrations',
   }),
   gettingStarted: buildMetadata({
-    title: 'Start Your Free 7-Day Trial',
+    title: 'Start Your Free 7-Day ZYVO ERP Trial',
     description:
-      'Get started with ZYVO in minutes. 7-day free trial, no credit card required. Full access to POS, inventory, and business tools.',
-    keywords: 'ZYVO free trial, start business software, sign up ZYVO',
+      'Get started with ZYVO ERP in minutes. 7-day free trial, no credit card required. Full access to POS, WhatsApp CRM, inventory, invoicing, and 22 integrated tools.',
+    keywords: 'ZYVO free trial, start cloud ERP, sign up ZYVO',
     canonical: '/getting-started',
+    noindex: true,
   }),
   helpCenter: buildMetadata({
-    title: 'Help Center — Support & Documentation',
+    title: 'Help Center — Documentation, Developer API Hub & Customer Support',
     description:
-      'Get help with ZYVO. FAQs, documentation, support contact, and guides for US businesses using our business management platform.',
-    keywords: 'ZYVO help, support documentation, business software help',
+      'Browse ZYVO ERP user guides, explore 18 public REST API & Webhook specifications, review FAQs, or contact our support engineering team.',
+    keywords: 'ZYVO help center, ZYVO documentation, ZYVO developer API docs, cloud ERP support',
     canonical: '/help-center',
   }),
   privacy: buildMetadata({
     title: 'Privacy Policy',
-    description: 'ZYVO Technologies, Inc. privacy policy. How we collect, use, and protect your personal data.',
+    description: 'ZYVO Technologies, Inc. privacy policy. How we collect, process, and protect your personal and business data.',
     canonical: '/privacy-policy',
   }),
   terms: buildMetadata({
     title: 'Terms of Service',
-    description: 'Terms of service for ZYVO business management software and related services.',
+    description: 'Terms of service for ZYVO Cloud ERP, Marketplace, APIs, and related professional services.',
     canonical: '/terms-of-service',
   }),
   refund: buildMetadata({
     title: 'Refund Policy',
-    description: 'ZYVO refund policy and 7-day money-back guarantee for subscription plans.',
+    description: 'ZYVO refund policy and 7-day money-back guarantee for SaaS subscription plans.',
     canonical: '/refund-policy',
   }),
   cookies: buildMetadata({
     title: 'Cookie Policy',
-    description: 'How ZYVO uses cookies and similar technologies on our website.',
+    description: 'How ZYVO Technologies, Inc. uses cookies and analytics technologies on zyvoerp.com.',
     canonical: '/cookie-policy',
   }),
   taxTools: buildMetadata({
-    title: 'Free Tax Calculators USA — Income Tax, Paycheck, Sales Tax',
+    title: 'Free Business & Tax Tools USA — Income Tax, Paycheck, Sales Tax, Barcodes & Invoices',
     description:
-      'Free tax calculators for Americans: federal income tax estimator, paycheck calculator with FICA, sales tax by state, and corporate tax. 100% free — no signup required.',
+      'Free online calculators and generators for US businesses: federal income tax, paycheck & FICA, state sales tax, corporate tax, QR/barcode generators, and PDF invoice templates.',
     keywords:
-      'free tax calculator, income tax calculator USA, paycheck calculator, sales tax calculator, corporate tax calculator',
+      'free tax calculator USA, paycheck FICA calculator, sales tax calculator, free invoice generator PDF, barcode QR generator',
     canonical: '/tools',
   }),
   notFound: buildMetadata({

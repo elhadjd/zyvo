@@ -21,6 +21,8 @@ import {
   buildSitemapXml,
   buildSitemapIndexXml,
   buildFallbackArticleSitemapEntries,
+  buildFallbackCountrySitemapEntries,
+  buildFallbackProgrammaticSitemapEntries,
 } from './sitemap-manager';
 import {
   generateProgrammaticPage,
@@ -42,6 +44,8 @@ export {
   buildSitemapXml,
   buildSitemapIndexXml,
   buildFallbackArticleSitemapEntries,
+  buildFallbackCountrySitemapEntries,
+  buildFallbackProgrammaticSitemapEntries,
   getSeoDashboardStats,
   getRecentFreshnessChecks,
   createTopicCluster,
